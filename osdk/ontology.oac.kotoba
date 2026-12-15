@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-card-issuing
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cardissuingprogram.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-card-issuing")
+  (:iri-base "https://itonami.cloud/ns/card-issuing-program#")
+
+  (class :card-issuing-program/CardProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:card-issuing-program/DomainGovernedArtifact])
+    (:primary-key :card-issuing-program/programId)
+    (:required [:card-issuing-program/programId :card-issuing-program/programName :card-issuing-program/issuerBinRange :card-issuing-program/cardBrand :card-issuing-program/regulatoryJurisdiction :card-issuing-program/isActive :card-issuing-program/sponsorshipId])
+    (:invariant "All card issuance, authorization, and dispute actions must pass through the governor's policy checks before execution.")
+    (:meaning "governor"))
+
+  (class :card-issuing-program/CardholderAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:card-issuing-program/DomainGovernedArtifact])
+    (:primary-key :card-issuing-program/accountId)
+    (:required [:card-issuing-program/accountId :card-issuing-program/holderName :card-issuing-program/kycStatus :card-issuing-program/creditLimitAmount :card-issuing-program/accountOpenedAt :card-issuing-program/isDormant :card-issuing-program/programId])
+    (:invariant "Card lifecycle transitions must follow the defined phase graph: issued -> active -> suspended -> expired -> closed, with no backward transit")
+    (:meaning "state-machine"))
+
+  (class :card-issuing-program/IssuedCard
+    (:extends [:kotoba/Resource])
+    (:implements [:card-issuing-program/DomainGovernedArtifact])
+    (:primary-key :card-issuing-program/cardId)
+    (:required [:card-issuing-program/cardId :card-issuing-program/maskedPan :card-issuing-program/cardState :card-issuing-program/expiryDate :card-issuing-program/issuanceChannel :card-issuing-program/issuedAt :card-issuing-program/accountId])
+    (:invariant "Each card program must be registered with a unique program ID and valid BIN range before any cardholder accounts can be provisioned.")
+    (:meaning "registry"))
+
+  (class :card-issuing-program/AuthorizationPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:card-issuing-program/DomainGovernedArtifact])
+    (:primary-key :card-issuing-program/policyId)
+    (:required [:card-issuing-program/policyId :card-issuing-program/policyVersion :card-issuing-program/maxTransactionAmount :card-issuing-program/velocityThreshold :card-issuing-program/geoRestrictionEnabled :card-issuing-program/lastUpdated :card-issuing-program/programId])
+    (:invariant "All state-changing operations must append an immutable fact to the ledger with timestamp, actor identity, and before/after state.")
+    (:meaning "audit-ledger"))
+
+  (class :card-issuing-program/DisputeCase
+    (:extends [:kotoba/Resource])
+    (:implements [:card-issuing-program/DomainGovernedArtifact])
+    (:primary-key :card-issuing-program/disputeId)
+    (:required [:card-issuing-program/disputeId :card-issuing-program/disputeReasonCode :card-issuing-program/disputedAmount :card-issuing-program/disputeStatus :card-issuing-program/filedAt :card-issuing-program/resolvedAt :card-issuing-program/cardId])
+    (:invariant "Authorization decisions must be deterministic given the policy version, transaction context, and cardholder account state; no ad-hoc overrid")
+    (:meaning "decision-policy"))
+
+  (class :card-issuing-program/BinSponsorship
+    (:extends [:kotoba/Resource])
+    (:implements [:card-issuing-program/DomainGovernedArtifact])
+    (:primary-key :card-issuing-program/sponsorshipId)
+    (:required [:card-issuing-program/sponsorshipId :card-issuing-program/networkName :card-issuing-program/binRange :card-issuing-program/sponsorshipExpiry :card-issuing-program/complianceScore :card-issuing-program/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A sponsorship agreement between a card network and an issuer for a specific BIN range, governing program authorization and compliance."))
+
+  (relation :card-issuing-program/programHasCardholderAccounts
+    (:from :card-issuing-program/CardProgram)
+    (:to :card-issuing-program/CardholderAccount)
+    (:foreign-key :card-issuing-program/programId))
+
+  (relation :card-issuing-program/cardholderAccountHasIssuedCards
+    (:from :card-issuing-program/CardholderAccount)
+    (:to :card-issuing-program/IssuedCard)
+    (:foreign-key :card-issuing-program/accountId))
+
+  (relation :card-issuing-program/programHasAuthorizationPolicy
+    (:from :card-issuing-program/CardProgram)
+    (:to :card-issuing-program/AuthorizationPolicy)
+    (:foreign-key :card-issuing-program/programId))
+
+  (relation :card-issuing-program/issuedCardHasDisputeCases
+    (:from :card-issuing-program/IssuedCard)
+    (:to :card-issuing-program/DisputeCase)
+    (:foreign-key :card-issuing-program/cardId))
+
+  (relation :card-issuing-program/binSponsorshipCoversProgram
+    (:from :card-issuing-program/BinSponsorship)
+    (:to :card-issuing-program/CardProgram)
+    (:foreign-key :card-issuing-program/sponsorshipId))
+
+  (action :card-issuing-program/provision-cardholder-account
+    (:target :card-issuing-program/CardholderAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and provision a new cardholder account under a card program, including KYC verification and credit limit assignment."))
+
+  (action :card-issuing-program/issue-card-to-holder
+    (:target :card-issuing-program/IssuedCard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a new physical or virtual card to an existing cardholder account, assigning a PAN from the program's BIN range."))
+
+  (action :card-issuing-program/update-authorization-policy
+    (:target :card-issuing-program/AuthorizationPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modify issuer-side real-time authorization decision rules including transaction limits, velocity thresholds, and geographic restrictions."))
+
+  (action :card-issuing-program/file-dispute-case
+    (:target :card-issuing-program/DisputeCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate an issuer-side dispute or chargeback case against a cardholder transaction with the appropriate network reason code."))
+
+  (action :card-issuing-program/activate-bin-sponsorship
+    (:target :card-issuing-program/BinSponsorship)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or renew a BIN range sponsorship agreement with a card network for a specific issuing program."))
+
+)
