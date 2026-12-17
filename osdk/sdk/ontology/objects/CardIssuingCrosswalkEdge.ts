@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardProgram } from './CardProgram.js';
+import type { CardIssuingConceptNode } from './CardIssuingConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BinSponsorship {
+export namespace CardIssuingCrosswalkEdge {
   export type PropertyKeys =
-    | 'binRange'
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'networkName'
-    | 'sponsorshipExpiry'
-    | 'sponsorshipId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredPrograms: CardProgram.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<CardIssuingConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BinRange'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly binRange: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly complianceScore: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace BinSponsorship {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NetworkName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly networkName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SponsorshipExpiry'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sponsorshipExpiry: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SponsorshipId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sponsorshipId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace BinSponsorship {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BinSponsorship, BinSponsorship.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CardIssuingCrosswalkEdge, CardIssuingCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BinSponsorship.Props = keyof BinSponsorship.Props,
-  > = $Osdk.Instance<BinSponsorship, OPTIONS, K>;
+    K extends keyof CardIssuingCrosswalkEdge.Props = keyof CardIssuingCrosswalkEdge.Props,
+  > = $Osdk.Instance<CardIssuingCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BinSponsorship.Props = keyof BinSponsorship.Props,
+    K extends keyof CardIssuingCrosswalkEdge.Props = keyof CardIssuingCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BinSponsorship extends $ObjectTypeDefinition {
+export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BinSponsorship';
-  primaryKeyApiName: 'sponsorshipId';
+  apiName: 'CardIssuingCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BinSponsorship.ObjectSet;
-    props: BinSponsorship.Props;
-    linksType: BinSponsorship.Links;
-    strictProps: BinSponsorship.StrictProps;
-    requiredProps: 'sponsorshipId';
-    apiName: 'BinSponsorship';
-    description: 'A sponsorship agreement between a card network and an issuer for a specific BIN range, governing program authorization and compliance.';
-    displayName: 'BIN Range Sponsorship';
+    objectSet: CardIssuingCrosswalkEdge.ObjectSet;
+    props: CardIssuingCrosswalkEdge.Props;
+    linksType: CardIssuingCrosswalkEdge.Links;
+    strictProps: CardIssuingCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'CardIssuingCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting CARD-ISSUING concepts to external registries.';
+    displayName: 'CARD-ISSUING Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface BinSponsorship extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredPrograms: $ObjectMetadata.Link<CardProgram, true>;
+      sourceConcept: $ObjectMetadata.Link<CardIssuingConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sponsorshipId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BinRange'
+       *   display name: 'CanonicalTargetId'
        */
-      binRange: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'ConceptNodeId'
        */
-      complianceScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface BinSponsorship extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NetworkName'
+       *   display name: 'OntologyVerificationState'
        */
-      networkName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SponsorshipExpiry'
+       *   display name: 'RepositoryAnchorId'
        */
-      sponsorshipExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SponsorshipId'
+       *   display name: 'TargetConceptCode'
        */
-      sponsorshipId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface BinSponsorship extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BinSponsorship';
+    rid: 'ri.CardIssuingCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sponsorshipId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BinSponsorship = {
+export const CardIssuingCrosswalkEdge = {
   type: 'object',
-  apiName: 'BinSponsorship',
+  apiName: 'CardIssuingCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sponsorshipId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BinSponsorship',
+    rid: 'ri.CardIssuingCrosswalkEdge',
   },
-} satisfies BinSponsorship & { internalDoNotUseMetadata: { rid: string } } as BinSponsorship;
+} satisfies CardIssuingCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as CardIssuingCrosswalkEdge;
