@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardProgram } from './CardProgram.js';
-import type { IssuedCard } from './IssuedCard.js';
+import type { CardIssuingSchemeEntry } from './CardIssuingSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CardholderAccount {
+export namespace CardIssuingReceipt {
   export type PropertyKeys =
-    | 'accountId'
-    | 'accountOpenedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditLimitAmount'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'holderName'
-    | 'isDormant'
-    | 'kycStatus'
-    | 'programId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly issuedCards: IssuedCard.ObjectSet;
-    readonly issuingProgram: $SingleLinkAccessor<CardProgram>;
+    readonly schemeEntry: $SingleLinkAccessor<CardIssuingSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AccountOpenedAt'
-     */
-    readonly accountOpenedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreditLimitAmount'
-     */
-    readonly creditLimitAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace CardholderAccount {
     /**
      *   property status: active
      *
-     *   display name: 'HolderName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly holderName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDormant'
+     *   display name: 'ReceiptId'
      */
-    readonly isDormant: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'KycStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly kycStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramId'
+     *   display name: 'RootCid'
      */
-    readonly programId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CardholderAccount {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CardholderAccount, CardholderAccount.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CardIssuingReceipt, CardIssuingReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardholderAccount.Props = keyof CardholderAccount.Props,
-  > = $Osdk.Instance<CardholderAccount, OPTIONS, K>;
+    K extends keyof CardIssuingReceipt.Props = keyof CardIssuingReceipt.Props,
+  > = $Osdk.Instance<CardIssuingReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardholderAccount.Props = keyof CardholderAccount.Props,
+    K extends keyof CardIssuingReceipt.Props = keyof CardIssuingReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CardholderAccount extends $ObjectTypeDefinition {
+export interface CardIssuingReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CardholderAccount';
-  primaryKeyApiName: 'accountId';
+  apiName: 'CardIssuingReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CardholderAccount.ObjectSet;
-    props: CardholderAccount.Props;
-    linksType: CardholderAccount.Links;
-    strictProps: CardholderAccount.StrictProps;
-    requiredProps: 'accountId';
-    apiName: 'CardholderAccount';
-    description: 'A provisioned cardholder account linked to a card program, representing the issuer-side relationship with an individual or entity.';
-    displayName: 'Cardholder Account';
+    objectSet: CardIssuingReceipt.ObjectSet;
+    props: CardIssuingReceipt.Props;
+    linksType: CardIssuingReceipt.Links;
+    strictProps: CardIssuingReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'CardIssuingReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for CARD-ISSUING.';
+    displayName: 'CARD-ISSUING Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +160,30 @@ export interface CardholderAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issuedCards: $ObjectMetadata.Link<IssuedCard, true>;
-      issuingProgram: $ObjectMetadata.Link<CardProgram, false>;
+      schemeEntry: $ObjectMetadata.Link<CardIssuingSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'accountId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'CanonicalTargetId'
        */
-      accountId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AccountOpenedAt'
-       */
-      accountOpenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreditLimitAmount'
-       */
-      creditLimitAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface CardholderAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HolderName'
+       *   display name: 'OntologyVerificationState'
        */
-      holderName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDormant'
+       *   display name: 'ReceiptId'
        */
-      isDormant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KycStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      kycStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramId'
+       *   display name: 'RootCid'
        */
-      programId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CardholderAccount extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CardholderAccount';
+    rid: 'ri.CardIssuingReceipt';
     status: 'ACTIVE';
-    titleProperty: 'accountId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CardholderAccount = {
+export const CardIssuingReceipt = {
   type: 'object',
-  apiName: 'CardholderAccount',
+  apiName: 'CardIssuingReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'accountId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CardholderAccount',
+    rid: 'ri.CardIssuingReceipt',
   },
-} satisfies CardholderAccount & { internalDoNotUseMetadata: { rid: string } } as CardholderAccount;
+} satisfies CardIssuingReceipt & { internalDoNotUseMetadata: { rid: string } } as CardIssuingReceipt;

@@ -1,6 +1,6 @@
-export { AuthorizationPolicy } from './objects/AuthorizationPolicy.js';
-export { BinSponsorship } from './objects/BinSponsorship.js';
-export { CardholderAccount } from './objects/CardholderAccount.js';
-export { CardProgram } from './objects/CardProgram.js';
-export { DisputeCase } from './objects/DisputeCase.js';
-export { IssuedCard } from './objects/IssuedCard.js';
+export { CardIssuingConceptNode } from './objects/CardIssuingConceptNode.js';
+export { CardIssuingCrosswalkEdge } from './objects/CardIssuingCrosswalkEdge.js';
+export { CardIssuingReceipt } from './objects/CardIssuingReceipt.js';
+export { CardIssuingSchemeEntry } from './objects/CardIssuingSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
