@@ -85,7 +85,7 @@ describe("cloud-itonami/app-itonami-cloud-itonami-card-issuing Palantir OSDK & K
 
   it("enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and Green-Cross fail-closed", () => {
     const runtime = createDomainOsdkRuntime();
-    const firstAction = Object.keys(ACTION_BINDINGS)[0] as ActionApiName;
+    const firstAction = "intake-cardholder" as ActionApiName;
     const binding = ACTION_BINDINGS[firstAction];
     const badPk = runtime.executeAction(firstAction, "VALIDATE_ONLY", { egressPermitted: false });
     assert.equal(badPk.ok, false);
@@ -94,7 +94,7 @@ describe("cloud-itonami/app-itonami-cloud-itonami-card-issuing Palantir OSDK & K
     const badSecretKey = runtime.executeAction(firstAction, "VALIDATE_ONLY", { [binding.primaryKey]: "id-secret-key", egressPermitted: false, token: "synthetic-redacted-key" });
     assert.equal(badSecretKey.ok, false);
     const payload: Record<string, unknown> = {
-      [binding.primaryKey]: "id-valid-001", egressPermitted: false, executionMode: "VALIDATE_ONLY", governanceStatus: "admitted", createdAt: "2026-12-15T00:00:00.000Z",
+      [binding.primaryKey]: "id-valid-001", jurisdictionIso3: "JPN", bin: "457173", fundingAccountRef: "fa-1", fundingVerified: true, egressPermitted: false, executionMode: "VALIDATE_ONLY", governanceStatus: "admitted", createdAt: "2026-12-15T00:00:00.000Z",
     };
     const digest = computeValidationDigest(payload);
     payload.validationDigest = digest;
@@ -273,5 +273,50 @@ describe("cloud-itonami/app-itonami-cloud-itonami-card-issuing Palantir OSDK & K
     assert.equal(live.gate, "VISA-MASTERCARD-SCHEME-BIN-PCI-DSS");
     assert.throws(() => live.processAuthorization(), /VISA-MASTERCARD-SCHEME-BIN-PCI-DSS/);
     assert.throws(() => live.sponsorBin(), /requiresOwner=true/);
+  });
+});
+
+describe("runtime facade wires domain guards and durable store", () => {
+  it("rejects raw PAN, unknown jurisdiction and unapproved actuation; persists across reopen", () => {
+    const dir = mkdtempSync(join(process.env.TMPDIR ?? "/tmp", "cardissuing-runtime-"));
+    const dbPath = join(dir, "runtime.db");
+    try {
+      const runtime = createDomainOsdkRuntime({ dbPath });
+      // Raw PAN in a non-issuance field -> fail closed.
+      const rawPan = runtime.executeAction("intake-cardholder", "VALIDATE_AND_EXECUTE", {
+        cardholderId: "ch-raw", jurisdictionIso3: "JPN", bin: "457173", fundingAccountRef: SYNTHETIC_PAN, egressPermitted: false,
+      });
+      assert.equal(rawPan.ok, false);
+      assert.equal(rawPan.reason, "RAW_PAN_REJECTED");
+      // Unknown ISO3 jurisdiction -> fail closed.
+      const unknownJur = runtime.executeAction("intake-cardholder", "VALIDATE_AND_EXECUTE", {
+        cardholderId: "ch-fra", jurisdictionIso3: "FRA", bin: "457173", fundingAccountRef: "fa-1", egressPermitted: false,
+      });
+      assert.equal(unknownJur.ok, false);
+      assert.equal(unknownJur.reason, "UNKNOWN_JURISDICTION");
+      // Actuation without bound human approval -> escalate. VALIDATE_ONLY also returns a digest.
+      const dry = runtime.executeAction("sponsor-bin-program", "VALIDATE_ONLY", {
+        bin: "457173", jurisdictionIso3: "JPN", specBasisRef: "https://example.invalid/spec", egressPermitted: false,
+      });
+      assert.equal(dry.ok, false);
+      assert.equal(dry.escalated, true);
+      assert.equal(dry.reason, "PHASE_APPROVAL_REQUIRED");
+      assert.match(dry.receipt?.validationDigest ?? "", /^[0-9a-f]{64}$/);
+      // Approved actuation persists.
+      const sponsorDigest = actuationValidationDigest("bin-sponsor", "457173");
+      const sponsored = runtime.executeAction("sponsor-bin-program", "VALIDATE_AND_EXECUTE", {
+        bin: "457173", jurisdictionIso3: "JPN", specBasisRef: "https://example.invalid/spec", sponsorStatus: "sponsored", humanApprovalRef: "human-approval-1", egressPermitted: false,
+      });
+      assert.equal(sponsored.ok, true, JSON.stringify(sponsored));
+      runtime.close();
+      // Reopen: durable rows and audit chain survive.
+      const reopened = createDomainOsdkRuntime({ dbPath });
+      assert.ok(reopened.listObjects("BinProgram").length >= 1);
+      assert.equal(reopened.verifyAuditChain().ok, true);
+      assert.equal(reopened.getJurisdictionCoverage(["JPN", "FRA"]).covered, 1);
+      reopened.close();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
