@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordCrosswalkEdge {
+export namespace assessBinJurisdiction {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalTargetId: {
-      displayName: 'CanonicalTargetId';
+    bin: {
+      displayName: 'Bin';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    conceptNodeId: {
-      displayName: 'ConceptNodeId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -28,12 +28,6 @@ export namespace recordCrosswalkEdge {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    crosswalkEdgeId: {
-      displayName: 'CrosswalkEdgeId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,8 +47,8 @@ export namespace recordCrosswalkEdge {
       nullable: false;
       type: 'string';
     };
-    mappingRelation: {
-      displayName: 'MappingRelation';
+    jurisdictionIso3: {
+      displayName: 'JurisdictionIso3';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,16 +65,16 @@ export namespace recordCrosswalkEdge {
       nullable: true;
       type: 'string';
     };
-    targetConceptCode: {
-      displayName: 'TargetConceptCode';
+    specBasisRef: {
+      displayName: 'SpecBasisRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetSchemeCode: {
-      displayName: 'TargetSchemeCode';
+    sponsorStatus: {
+      displayName: 'SponsorStatus';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,16 +92,14 @@ export namespace recordCrosswalkEdge {
   };
 
   /**
-   * Record a verified crosswalk edge from CARD-ISSUING.
+   * Assess a BIN jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.
    */
   export interface Params {
+    readonly bin: ActionParam.PrimitiveType<'string'>;
+
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -115,15 +107,15 @@ export namespace recordCrosswalkEdge {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
+    readonly jurisdictionIso3: ActionParam.PrimitiveType<'string'>;
 
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+    readonly specBasisRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
+    readonly sponsorStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +125,69 @@ export namespace recordCrosswalkEdge {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a verified crosswalk edge from CARD-ISSUING.
+     * Assess a BIN jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordCrosswalkEdge.Params,
+      args: assessBinJurisdiction.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordCrosswalkEdge.Params>,
+      args: ReadonlyArray<assessBinJurisdiction.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a verified crosswalk edge from CARD-ISSUING.
+ * Assess a BIN jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} bin
  * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionIso3
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
- * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
+ * @param {ActionParam.PrimitiveType<"string">} specBasisRef
+ * @param {ActionParam.PrimitiveType<"string">} [sponsorStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
+export interface assessBinJurisdiction extends ActionDefinition<assessBinJurisdiction.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordCrosswalkEdge';
-    description: 'Record a verified crosswalk edge from CARD-ISSUING.';
-    displayName: 'Record Crosswalk Edge';
+    apiName: 'assessBinJurisdiction';
+    description: 'Assess a BIN jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.';
+    displayName: 'Assess BIN Jurisdiction';
     modifiedEntities: {
-      CardIssuingCrosswalkEdge: {
+      BinProgram: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordCrosswalkEdge.ParamsDefinition;
-    rid: 'ri.action.record-crosswalk-edge';
+    parameters: assessBinJurisdiction.ParamsDefinition;
+    rid: 'ri.action.assess-bin-jurisdiction';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-crosswalk-edge';
+    unsanitizedApiName: 'assess-bin-jurisdiction';
 
-    signatures: recordCrosswalkEdge.Signatures;
+    signatures: assessBinJurisdiction.Signatures;
   };
-  apiName: 'recordCrosswalkEdge';
+  apiName: 'assessBinJurisdiction';
   type: 'action';
-  unsanitizedApiName: 'record-crosswalk-edge';
+  unsanitizedApiName: 'assess-bin-jurisdiction';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordCrosswalkEdge: recordCrosswalkEdge = {
-  apiName: 'recordCrosswalkEdge',
+export const assessBinJurisdiction: assessBinJurisdiction = {
+  apiName: 'assessBinJurisdiction',
   type: 'action',
-  unsanitizedApiName: 'record-crosswalk-edge',
+  unsanitizedApiName: 'assess-bin-jurisdiction',
   osdkMetadata: $osdkMetadata,
 };

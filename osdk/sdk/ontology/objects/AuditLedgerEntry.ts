@@ -1,8 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardIssuingSchemeEntry } from './CardIssuingSchemeEntry.js';
-import type { CardIssuingCrosswalkEdge } from './CardIssuingCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,54 +14,39 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CardIssuingConceptNode {
+export namespace AuditLedgerEntry {
   export type PropertyKeys =
-    | 'canonicalLabel'
+    | 'action'
     | 'canonicalTargetId'
-    | 'classificationCode'
-    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entryHash'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hierarchyDepth'
+    | 'ledgerEntryId'
     | 'ontologyVerificationState'
-    | 'parentConceptCode'
+    | 'payloadDigest'
+    | 'prevHash'
     | 'repositoryAnchorId'
-    | 'schemeEntryId'
+    | 'subject'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly crosswalkEdges: CardIssuingCrosswalkEdge.ObjectSet;
-    readonly schemeEntry: $SingleLinkAccessor<CardIssuingSchemeEntry>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalLabel'
+     *   display name: 'Action'
      */
-    readonly canonicalLabel: $PropType['string'] | undefined;
+    readonly action: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CanonicalTargetId'
      */
     readonly canonicalTargetId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClassificationCode'
-     */
-    readonly classificationCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConceptNodeId'
-     */
-    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,6 +62,12 @@ export namespace CardIssuingConceptNode {
     /**
      *   property status: active
      *
+     *   display name: 'EntryHash'
+     */
+    readonly entryHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -91,9 +80,9 @@ export namespace CardIssuingConceptNode {
     /**
      *   property status: active
      *
-     *   display name: 'HierarchyDepth'
+     *   display name: 'LedgerEntryId'
      */
-    readonly hierarchyDepth: $PropType['integer'] | undefined;
+    readonly ledgerEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -103,9 +92,15 @@ export namespace CardIssuingConceptNode {
     /**
      *   property status: active
      *
-     *   display name: 'ParentConceptCode'
+     *   display name: 'PayloadDigest'
      */
-    readonly parentConceptCode: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrevHash'
+     */
+    readonly prevHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,9 +110,9 @@ export namespace CardIssuingConceptNode {
     /**
      *   property status: active
      *
-     *   display name: 'SchemeEntryId'
+     *   display name: 'Subject'
      */
-    readonly schemeEntryId: $PropType['string'] | undefined;
+    readonly subject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -133,35 +128,35 @@ export namespace CardIssuingConceptNode {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CardIssuingConceptNode, CardIssuingConceptNode.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<AuditLedgerEntry, AuditLedgerEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingConceptNode.Props = keyof CardIssuingConceptNode.Props,
-  > = $Osdk.Instance<CardIssuingConceptNode, OPTIONS, K>;
+    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
+  > = $Osdk.Instance<AuditLedgerEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingConceptNode.Props = keyof CardIssuingConceptNode.Props,
+    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
+export interface AuditLedgerEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CardIssuingConceptNode';
-  primaryKeyApiName: 'conceptNodeId';
+  apiName: 'AuditLedgerEntry';
+  primaryKeyApiName: 'ledgerEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CardIssuingConceptNode.ObjectSet;
-    props: CardIssuingConceptNode.Props;
-    linksType: CardIssuingConceptNode.Links;
-    strictProps: CardIssuingConceptNode.StrictProps;
-    requiredProps: 'conceptNodeId';
-    apiName: 'CardIssuingConceptNode';
-    description: 'Deterministic classification node implementing oac.ContentAddressedArtifact.';
-    displayName: 'CARD-ISSUING Concept Node';
+    objectSet: AuditLedgerEntry.ObjectSet;
+    props: AuditLedgerEntry.Props;
+    linksType: AuditLedgerEntry.Links;
+    strictProps: AuditLedgerEntry.StrictProps;
+    requiredProps: 'ledgerEntryId';
+    apiName: 'AuditLedgerEntry';
+    description: 'Hash-chained audit ledger entry (SHA-256 chain over the durable SQLite audit_ledger).';
+    displayName: 'Audit Ledger Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -174,38 +169,23 @@ export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
     inverseInterfaceMap: {
       'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      crosswalkEdges: $ObjectMetadata.Link<CardIssuingCrosswalkEdge, true>;
-      schemeEntry: $ObjectMetadata.Link<CardIssuingSchemeEntry, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'conceptNodeId';
+    primaryKeyApiName: 'ledgerEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalLabel'
+       *   display name: 'Action'
        */
-      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      action: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CanonicalTargetId'
        */
       canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClassificationCode'
-       */
-      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConceptNodeId'
-       */
-      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +201,12 @@ export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryHash'
+       */
+      entryHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -233,9 +219,9 @@ export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HierarchyDepth'
+       *   display name: 'LedgerEntryId'
        */
-      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -245,9 +231,15 @@ export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParentConceptCode'
+       *   display name: 'PayloadDigest'
        */
-      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrevHash'
+       */
+      prevHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,9 +249,9 @@ export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SchemeEntryId'
+       *   display name: 'Subject'
        */
-      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      subject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -273,21 +265,21 @@ export interface CardIssuingConceptNode extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CardIssuingConceptNode';
+    rid: 'ri.AuditLedgerEntry';
     status: 'ACTIVE';
-    titleProperty: 'conceptNodeId';
+    titleProperty: 'ledgerEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CardIssuingConceptNode = {
+export const AuditLedgerEntry = {
   type: 'object',
-  apiName: 'CardIssuingConceptNode',
+  apiName: 'AuditLedgerEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'conceptNodeId',
+  primaryKeyApiName: 'ledgerEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CardIssuingConceptNode',
+    rid: 'ri.AuditLedgerEntry',
   },
-} satisfies CardIssuingConceptNode & { internalDoNotUseMetadata: { rid: string } } as CardIssuingConceptNode;
+} satisfies AuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerEntry;

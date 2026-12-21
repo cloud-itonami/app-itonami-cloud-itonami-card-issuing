@@ -1,10 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardIssuingConceptNode } from './CardIssuingConceptNode.js';
-import type { CardIssuingReceipt } from './CardIssuingReceipt.js';
-import type { RepositoryAnchor } from './RepositoryAnchor.js';
-import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +14,37 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CardIssuingSchemeEntry {
+export namespace BinProgram {
   export type PropertyKeys =
-    | 'canonicalParentScheme'
+    | 'bin'
     | 'canonicalTargetId'
-    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
+    | 'jurisdictionIso3'
     | 'ontologyVerificationState'
     | 'repositoryAnchorId'
-    | 'revisionLabel'
-    | 'schemeCode'
-    | 'schemeEntryId'
+    | 'specBasisRef'
+    | 'sponsorStatus'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
-    readonly conceptNodes: CardIssuingConceptNode.ObjectSet;
-    readonly persistenceReceipts: CardIssuingReceipt.ObjectSet;
-    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalParentScheme'
+     *   display name: 'Bin'
      */
-    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    readonly bin: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CanonicalTargetId'
      */
     readonly canonicalTargetId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CodebookDigest'
-     */
-    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +72,12 @@ export namespace CardIssuingSchemeEntry {
     /**
      *   property status: active
      *
+     *   display name: 'JurisdictionIso3'
+     */
+    readonly jurisdictionIso3: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OntologyVerificationState'
      */
     readonly ontologyVerificationState: $PropType['string'] | undefined;
@@ -100,21 +90,15 @@ export namespace CardIssuingSchemeEntry {
     /**
      *   property status: active
      *
-     *   display name: 'RevisionLabel'
+     *   display name: 'SpecBasisRef'
      */
-    readonly revisionLabel: $PropType['string'] | undefined;
+    readonly specBasisRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemeCode'
+     *   display name: 'SponsorStatus'
      */
-    readonly schemeCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SchemeEntryId'
-     */
-    readonly schemeEntryId: $PropType['string'];
+    readonly sponsorStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,35 +114,35 @@ export namespace CardIssuingSchemeEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CardIssuingSchemeEntry, CardIssuingSchemeEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<BinProgram, BinProgram.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingSchemeEntry.Props = keyof CardIssuingSchemeEntry.Props,
-  > = $Osdk.Instance<CardIssuingSchemeEntry, OPTIONS, K>;
+    K extends keyof BinProgram.Props = keyof BinProgram.Props,
+  > = $Osdk.Instance<BinProgram, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingSchemeEntry.Props = keyof CardIssuingSchemeEntry.Props,
+    K extends keyof BinProgram.Props = keyof BinProgram.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CardIssuingSchemeEntry extends $ObjectTypeDefinition {
+export interface BinProgram extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CardIssuingSchemeEntry';
-  primaryKeyApiName: 'schemeEntryId';
+  apiName: 'BinProgram';
+  primaryKeyApiName: 'bin';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CardIssuingSchemeEntry.ObjectSet;
-    props: CardIssuingSchemeEntry.Props;
-    linksType: CardIssuingSchemeEntry.Links;
-    strictProps: CardIssuingSchemeEntry.StrictProps;
-    requiredProps: 'schemeEntryId';
-    apiName: 'CardIssuingSchemeEntry';
-    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (CARD-ISSUING).';
-    displayName: 'CARD-ISSUING Scheme Entry';
+    objectSet: BinProgram.ObjectSet;
+    props: BinProgram.Props;
+    linksType: BinProgram.Links;
+    strictProps: BinProgram.StrictProps;
+    requiredProps: 'bin';
+    apiName: 'BinProgram';
+    description: 'BIN/range sponsorship program record. Sponsorship is an actuation op and never auto-commits.';
+    displayName: 'BIN Program';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,34 +155,23 @@ export interface CardIssuingSchemeEntry extends $ObjectTypeDefinition {
     inverseInterfaceMap: {
       'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
-      conceptNodes: $ObjectMetadata.Link<CardIssuingConceptNode, true>;
-      persistenceReceipts: $ObjectMetadata.Link<CardIssuingReceipt, true>;
-      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'schemeEntryId';
+    primaryKeyApiName: 'bin';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalParentScheme'
+       *   display name: 'Bin'
        */
-      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      bin: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CanonicalTargetId'
        */
       canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CodebookDigest'
-       */
-      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,6 +199,12 @@ export interface CardIssuingSchemeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'JurisdictionIso3'
+       */
+      jurisdictionIso3: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OntologyVerificationState'
        */
       ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
@@ -238,21 +217,15 @@ export interface CardIssuingSchemeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RevisionLabel'
+       *   display name: 'SpecBasisRef'
        */
-      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      specBasisRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemeCode'
+       *   display name: 'SponsorStatus'
        */
-      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SchemeEntryId'
-       */
-      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      sponsorStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,21 +239,21 @@ export interface CardIssuingSchemeEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CardIssuingSchemeEntry';
+    rid: 'ri.BinProgram';
     status: 'ACTIVE';
-    titleProperty: 'schemeEntryId';
+    titleProperty: 'bin';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CardIssuingSchemeEntry = {
+export const BinProgram = {
   type: 'object',
-  apiName: 'CardIssuingSchemeEntry',
+  apiName: 'BinProgram',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'schemeEntryId',
+  primaryKeyApiName: 'bin',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CardIssuingSchemeEntry',
+    rid: 'ri.BinProgram',
   },
-} satisfies CardIssuingSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as CardIssuingSchemeEntry;
+} satisfies BinProgram & { internalDoNotUseMetadata: { rid: string } } as BinProgram;

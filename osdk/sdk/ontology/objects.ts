@@ -1,6 +1,9 @@
-export { CardIssuingConceptNode } from './objects/CardIssuingConceptNode.js';
-export { CardIssuingCrosswalkEdge } from './objects/CardIssuingCrosswalkEdge.js';
-export { CardIssuingReceipt } from './objects/CardIssuingReceipt.js';
-export { CardIssuingSchemeEntry } from './objects/CardIssuingSchemeEntry.js';
+export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
+export { BinProgram } from './objects/BinProgram.js';
+export { CardholderAccount } from './objects/CardholderAccount.js';
+export { CardLifecycleEvent } from './objects/CardLifecycleEvent.js';
+export { DisputeInitiation } from './objects/DisputeInitiation.js';
 export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
-export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
+export { IssuedCard } from './objects/IssuedCard.js';
+export { IssuerAuthorization } from './objects/IssuerAuthorization.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';

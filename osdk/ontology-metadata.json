@@ -1,22 +1,22 @@
 {
   "actionTypes": {
-    "confirm-taxonomy-scheme": {
-      "apiName": "confirm-taxonomy-scheme",
-      "description": "Confirm CARD-ISSUING scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
-      "displayName": "Confirm Taxonomy Scheme",
+    "assess-bin-jurisdiction": {
+      "apiName": "assess-bin-jurisdiction",
+      "description": "Assess a BIN jurisdiction against the G2 regulatory catalog. Unknown ISO3 codes fail closed.",
+      "displayName": "Assess BIN Jurisdiction",
       "operations": [
         {
-          "objectTypeApiName": "CardIssuingSchemeEntry",
+          "objectTypeApiName": "BinProgram",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "canonicalParentScheme": {
+        "bin": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalParentScheme",
+          "displayName": "Bin",
           "required": true,
           "typeClasses": []
         },
@@ -27,15 +27,6 @@
           "description": "",
           "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "codebookDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CodebookDigest",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,197 +109,12 @@
             }
           }
         },
-        "ontologyVerificationState": {
+        "jurisdictionIso3": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OntologyVerificationState",
-          "required": false,
-          "typeClasses": []
-        },
-        "repositoryAnchorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RepositoryAnchorId",
-          "required": false,
-          "typeClasses": []
-        },
-        "revisionLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RevisionLabel",
-          "required": false,
-          "typeClasses": []
-        },
-        "schemeCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SchemeCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "schemeEntryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SchemeEntryId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.confirm-taxonomy-scheme",
-      "status": "ACTIVE"
-    },
-    "record-crosswalk-edge": {
-      "apiName": "record-crosswalk-edge",
-      "description": "Record a verified crosswalk edge from CARD-ISSUING.",
-      "displayName": "Record Crosswalk Edge",
-      "operations": [
-        {
-          "objectTypeApiName": "CardIssuingCrosswalkEdge",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "conceptNodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConceptNodeId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "crosswalkEdgeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CrosswalkEdgeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "mappingRelation": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MappingRelation",
+          "displayName": "JurisdictionIso3",
           "required": true,
           "typeClasses": []
         },
@@ -330,22 +136,22 @@
           "required": false,
           "typeClasses": []
         },
-        "targetConceptCode": {
+        "specBasisRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetConceptCode",
+          "displayName": "SpecBasisRef",
           "required": true,
           "typeClasses": []
         },
-        "targetSchemeCode": {
+        "sponsorStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetSchemeCode",
-          "required": true,
+          "displayName": "SponsorStatus",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -367,142 +173,169 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.record-crosswalk-edge",
+      "rid": "ri.action.assess-bin-jurisdiction",
       "status": "ACTIVE"
     },
-    "register-concept-node": {
-      "apiName": "register-concept-node",
-      "description": "Deterministically register a CARD-ISSUING concept node from the official codebook.",
-      "displayName": "Register Concept Node",
+    "decide-authorization": {
+      "apiName": "decide-authorization",
+      "description": "ACTUATION: record an issuer authorization decision. Requires a human approval receipt; never auto-commits.",
+      "displayName": "Decide Authorization",
       "operations": [
         {
-          "objectTypeApiName": "CardIssuingConceptNode",
+          "objectTypeApiName": "IssuerAuthorization",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "canonicalLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "canonicalTargetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CanonicalTargetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "classificationCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ClassificationCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "conceptNodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConceptNodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "hierarchyDepth": {
+        "amountMinor": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "HierarchyDepth",
+          "displayName": "AmountMinor",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardholderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardholderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Decision",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "approve",
+                    "value": "approve"
+                  },
+                  {
+                    "displayName": "decline",
+                    "value": "decline"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humanApprovalRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HumanApprovalRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "mcc": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Mcc",
           "required": true,
           "typeClasses": []
         },
@@ -515,12 +348,441 @@
           "required": false,
           "typeClasses": []
         },
-        "parentConceptCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParentConceptCode",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transactionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransactionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.decide-authorization",
+      "status": "ACTIVE"
+    },
+    "initiate-issuer-dispute": {
+      "apiName": "initiate-issuer-dispute",
+      "description": "ACTUATION: initiate an issuer dispute against an approved authorization. Requires human approval.",
+      "displayName": "Initiate Issuer Dispute",
+      "operations": [
+        {
+          "objectTypeApiName": "DisputeInitiation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humanApprovalRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HumanApprovalRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Reason",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "initiated",
+                    "value": "initiated"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "transactionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransactionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.initiate-issuer-dispute",
+      "status": "ACTIVE"
+    },
+    "intake-cardholder": {
+      "apiName": "intake-cardholder",
+      "description": "Intake a cardholder account for BIN sponsorship. Intake never sets a card reference or issued status.",
+      "displayName": "Intake Cardholder",
+      "operations": [
+        {
+          "objectTypeApiName": "CardholderAccount",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "availableBalanceMinor": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AvailableBalanceMinor",
+          "required": false,
+          "typeClasses": []
+        },
+        "bin": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Bin",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardIssued": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CardIssued",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardholderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardholderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "creditLimitMinor": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CreditLimitMinor",
+          "required": false,
+          "typeClasses": []
+        },
+        "dailyLimitMinor": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DailyLimitMinor",
+          "required": false,
+          "typeClasses": []
+        },
+        "dailySpendUsedMinor": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DailySpendUsedMinor",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fundingAccountRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FundingAccountRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "fundingVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "FundingVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jurisdictionIso3": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionIso3",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -533,12 +795,12 @@
           "required": false,
           "typeClasses": []
         },
-        "schemeEntryId": {
+        "status": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SchemeEntryId",
+          "displayName": "Status",
           "required": false,
           "typeClasses": []
         },
@@ -561,7 +823,832 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-concept-node",
+      "rid": "ri.action.intake-cardholder",
+      "status": "ACTIVE"
+    },
+    "issue-tokenized-card": {
+      "apiName": "issue-tokenized-card",
+      "description": "ACTUATION: issue a tokenized card. Only the tokenized cardRef is stored; the synthetic PAN is Luhn-checked and discarded. Requires human approval.",
+      "displayName": "Issue Tokenized Card",
+      "operations": [
+        {
+          "objectTypeApiName": "IssuedCard",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "cardholderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardholderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humanApprovalRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HumanApprovalRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "maskedReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaskedReference",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "issued",
+                    "value": "issued"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-tokenized-card",
+      "status": "ACTIVE"
+    },
+    "screen-kyc-sanctions": {
+      "apiName": "screen-kyc-sanctions",
+      "description": "Record a sanctions/KYC screening verdict (clear/hit). An unresolved hit blocks issuance and authorization.",
+      "displayName": "Screen KYC Sanctions",
+      "operations": [
+        {
+          "objectTypeApiName": "IssuerAuthorization",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "amountMinor": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AmountMinor",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardholderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardholderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Decision",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "clear",
+                    "value": "clear"
+                  },
+                  {
+                    "displayName": "hit",
+                    "value": "hit"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "mcc": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Mcc",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transactionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransactionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.screen-kyc-sanctions",
+      "status": "ACTIVE"
+    },
+    "sponsor-bin-program": {
+      "apiName": "sponsor-bin-program",
+      "description": "ACTUATION: sponsor a BIN program. Requires a human approval receipt bound to the validationDigest; never auto-commits.",
+      "displayName": "Sponsor BIN Program",
+      "operations": [
+        {
+          "objectTypeApiName": "BinProgram",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bin": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Bin",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humanApprovalRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HumanApprovalRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "jurisdictionIso3": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionIso3",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "specBasisRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecBasisRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "sponsorStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SponsorStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "sponsored",
+                    "value": "sponsored"
+                  },
+                  {
+                    "displayName": "pending",
+                    "value": "pending"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sponsor-bin-program",
+      "status": "ACTIVE"
+    },
+    "transition-card-lifecycle": {
+      "apiName": "transition-card-lifecycle",
+      "description": "ACTUATION: apply a card lifecycle transition (activate/block/reissue/close). Requires human approval.",
+      "displayName": "Transition Card Lifecycle",
+      "operations": [
+        {
+          "objectTypeApiName": "CardLifecycleEvent",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cardholderId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CardholderId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "event": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Event",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "activate",
+                    "value": "activate"
+                  },
+                  {
+                    "displayName": "block",
+                    "value": "block"
+                  },
+                  {
+                    "displayName": "reissue",
+                    "value": "reissue"
+                  },
+                  {
+                    "displayName": "close",
+                    "value": "close"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fromStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FromStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "humanApprovalRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HumanApprovalRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "lifecycleEventId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LifecycleEventId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "toStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.transition-card-lifecycle",
       "status": "ACTIVE"
     }
   },
@@ -666,7 +1753,7 @@
     }
   },
   "objectTypes": {
-    "CardIssuingConceptNode": {
+    "AuditLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
         "gov.DomainGovernedArtifact": {
@@ -676,45 +1763,27 @@
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "schemeEntry",
-          "cardinality": "ONE",
-          "displayName": "schemeEntry",
-          "foreignKeyPropertyApiName": "schemeEntryId",
-          "linkTypeRid": "ri.CardIssuingSchemeEntry.scheme-to-concept-nodes.CardIssuingConceptNode",
-          "objectTypeApiName": "CardIssuingSchemeEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "crosswalkEdges",
-          "cardinality": "MANY",
-          "displayName": "crosswalkEdges",
-          "linkTypeRid": "ri.CardIssuingConceptNode.concept-to-crosswalk-edges.CardIssuingCrosswalkEdge",
-          "objectTypeApiName": "CardIssuingCrosswalkEdge",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
-        "apiName": "CardIssuingConceptNode",
+        "apiName": "AuditLedgerEntry",
         "datasources": [],
-        "description": "Deterministic classification node implementing oac.ContentAddressedArtifact.",
-        "displayName": "CARD-ISSUING Concept Node",
+        "description": "Hash-chained audit ledger entry (SHA-256 chain over the durable SQLite audit_ledger).",
+        "displayName": "Audit Ledger Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "conceptNodeId",
+        "primaryKey": "ledgerEntryId",
         "properties": {
-          "canonicalLabel": {
+          "action": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalLabel",
-            "rid": "ri.CardIssuingConceptNode.canonicalLabel",
+            "displayName": "Action",
+            "rid": "ri.AuditLedgerEntry.action",
             "status": {
               "type": "active"
             },
@@ -726,31 +1795,7 @@
               "type": "string"
             },
             "displayName": "CanonicalTargetId",
-            "rid": "ri.CardIssuingConceptNode.canonicalTargetId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "classificationCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ClassificationCode",
-            "rid": "ri.CardIssuingConceptNode.classificationCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "conceptNodeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConceptNodeId",
-            "rid": "ri.CardIssuingConceptNode.conceptNodeId",
+            "rid": "ri.AuditLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -762,7 +1807,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CardIssuingConceptNode.createdAt",
+            "rid": "ri.AuditLedgerEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -774,7 +1819,19 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CardIssuingConceptNode.egressPermitted",
+            "rid": "ri.AuditLedgerEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entryHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntryHash",
+            "rid": "ri.AuditLedgerEntry.entryHash",
             "status": {
               "type": "active"
             },
@@ -786,7 +1843,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CardIssuingConceptNode.executionMode",
+            "rid": "ri.AuditLedgerEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -798,19 +1855,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CardIssuingConceptNode.governanceStatus",
+            "rid": "ri.AuditLedgerEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hierarchyDepth": {
+          "ledgerEntryId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HierarchyDepth",
-            "rid": "ri.CardIssuingConceptNode.hierarchyDepth",
+            "displayName": "LedgerEntryId",
+            "rid": "ri.AuditLedgerEntry.ledgerEntryId",
             "status": {
               "type": "active"
             },
@@ -822,19 +1879,31 @@
               "type": "string"
             },
             "displayName": "OntologyVerificationState",
-            "rid": "ri.CardIssuingConceptNode.ontologyVerificationState",
+            "rid": "ri.AuditLedgerEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentConceptCode": {
+          "payloadDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentConceptCode",
-            "rid": "ri.CardIssuingConceptNode.parentConceptCode",
+            "displayName": "PayloadDigest",
+            "rid": "ri.AuditLedgerEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "prevHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PrevHash",
+            "rid": "ri.AuditLedgerEntry.prevHash",
             "status": {
               "type": "active"
             },
@@ -846,19 +1915,19 @@
               "type": "string"
             },
             "displayName": "RepositoryAnchorId",
-            "rid": "ri.CardIssuingConceptNode.repositoryAnchorId",
+            "rid": "ri.AuditLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemeEntryId": {
+          "subject": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemeEntryId",
-            "rid": "ri.CardIssuingConceptNode.schemeEntryId",
+            "displayName": "Subject",
+            "rid": "ri.AuditLedgerEntry.subject",
             "status": {
               "type": "active"
             },
@@ -870,7 +1939,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CardIssuingConceptNode.updatedAt",
+            "rid": "ri.AuditLedgerEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -882,7 +1951,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CardIssuingConceptNode.validationDigest",
+            "rid": "ri.AuditLedgerEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -890,13 +1959,13 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CardIssuingConceptNode",
+        "rid": "ri.AuditLedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "conceptNodeId"
+        "titleProperty": "ledgerEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "CardIssuingCrosswalkEdge": {
+    "BinProgram": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
         "gov.DomainGovernedArtifact": {
@@ -906,49 +1975,39 @@
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "sourceConcept",
-          "cardinality": "ONE",
-          "displayName": "sourceConcept",
-          "foreignKeyPropertyApiName": "conceptNodeId",
-          "linkTypeRid": "ri.CardIssuingConceptNode.concept-to-crosswalk-edges.CardIssuingCrosswalkEdge",
-          "objectTypeApiName": "CardIssuingConceptNode",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
-        "apiName": "CardIssuingCrosswalkEdge",
+        "apiName": "BinProgram",
         "datasources": [],
-        "description": "Deterministic typed crosswalk link connecting CARD-ISSUING concepts to external registries.",
-        "displayName": "CARD-ISSUING Crosswalk Edge",
+        "description": "BIN/range sponsorship program record. Sponsorship is an actuation op and never auto-commits.",
+        "displayName": "BIN Program",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "crosswalkEdgeId",
+        "primaryKey": "bin",
         "properties": {
-          "canonicalTargetId": {
+          "bin": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalTargetId",
-            "rid": "ri.CardIssuingCrosswalkEdge.canonicalTargetId",
+            "displayName": "Bin",
+            "rid": "ri.BinProgram.bin",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "conceptNodeId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConceptNodeId",
-            "rid": "ri.CardIssuingCrosswalkEdge.conceptNodeId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BinProgram.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -960,19 +2019,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CardIssuingCrosswalkEdge.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "crosswalkEdgeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CrosswalkEdgeId",
-            "rid": "ri.CardIssuingCrosswalkEdge.crosswalkEdgeId",
+            "rid": "ri.BinProgram.createdAt",
             "status": {
               "type": "active"
             },
@@ -984,7 +2031,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CardIssuingCrosswalkEdge.egressPermitted",
+            "rid": "ri.BinProgram.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -996,7 +2043,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CardIssuingCrosswalkEdge.executionMode",
+            "rid": "ri.BinProgram.executionMode",
             "status": {
               "type": "active"
             },
@@ -1008,19 +2055,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CardIssuingCrosswalkEdge.governanceStatus",
+            "rid": "ri.BinProgram.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mappingRelation": {
+          "jurisdictionIso3": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MappingRelation",
-            "rid": "ri.CardIssuingCrosswalkEdge.mappingRelation",
+            "displayName": "JurisdictionIso3",
+            "rid": "ri.BinProgram.jurisdictionIso3",
             "status": {
               "type": "active"
             },
@@ -1032,7 +2079,7 @@
               "type": "string"
             },
             "displayName": "OntologyVerificationState",
-            "rid": "ri.CardIssuingCrosswalkEdge.ontologyVerificationState",
+            "rid": "ri.BinProgram.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1044,31 +2091,31 @@
               "type": "string"
             },
             "displayName": "RepositoryAnchorId",
-            "rid": "ri.CardIssuingCrosswalkEdge.repositoryAnchorId",
+            "rid": "ri.BinProgram.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetConceptCode": {
+          "specBasisRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetConceptCode",
-            "rid": "ri.CardIssuingCrosswalkEdge.targetConceptCode",
+            "displayName": "SpecBasisRef",
+            "rid": "ri.BinProgram.specBasisRef",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetSchemeCode": {
+          "sponsorStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetSchemeCode",
-            "rid": "ri.CardIssuingCrosswalkEdge.targetSchemeCode",
+            "displayName": "SponsorStatus",
+            "rid": "ri.BinProgram.sponsorStatus",
             "status": {
               "type": "active"
             },
@@ -1080,7 +2127,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CardIssuingCrosswalkEdge.updatedAt",
+            "rid": "ri.BinProgram.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1092,7 +2139,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CardIssuingCrosswalkEdge.validationDigest",
+            "rid": "ri.BinProgram.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1100,13 +2147,13 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CardIssuingCrosswalkEdge",
+        "rid": "ri.BinProgram",
         "status": "ACTIVE",
-        "titleProperty": "crosswalkEdgeId"
+        "titleProperty": "bin"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "CardIssuingReceipt": {
+    "CardLifecycleEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
         "gov.DomainGovernedArtifact": {
@@ -1118,35 +2165,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "schemeEntry",
+          "apiName": "cardholder",
           "cardinality": "ONE",
-          "displayName": "schemeEntry",
-          "foreignKeyPropertyApiName": "schemeEntryId",
-          "linkTypeRid": "ri.CardIssuingSchemeEntry.scheme-to-receipts.CardIssuingReceipt",
-          "objectTypeApiName": "CardIssuingSchemeEntry",
+          "displayName": "cardholder",
+          "foreignKeyPropertyApiName": "cardholderId",
+          "linkTypeRid": "ri.CardholderAccount.cardholder-to-lifecycle-events.CardLifecycleEvent",
+          "objectTypeApiName": "CardholderAccount",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CardIssuingReceipt",
+        "apiName": "CardLifecycleEvent",
         "datasources": [],
-        "description": "Content-addressed CARv2 / B2 persistence receipt for CARD-ISSUING.",
-        "displayName": "CARD-ISSUING Yataverse Receipt",
+        "description": "Lifecycle transition history (activate/block/reissue/close) for an issued tokenized card.",
+        "displayName": "Card Lifecycle Event",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "lifecycleEventId",
         "properties": {
           "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "CanonicalTargetId",
-            "rid": "ri.CardIssuingReceipt.canonicalTargetId",
+            "rid": "ri.CardLifecycleEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cardholderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CardholderId",
+            "rid": "ri.CardLifecycleEvent.cardholderId",
             "status": {
               "type": "active"
             },
@@ -1158,7 +2217,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CardIssuingReceipt.createdAt",
+            "rid": "ri.CardLifecycleEvent.createdAt",
             "status": {
               "type": "active"
             },
@@ -1170,7 +2229,19 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CardIssuingReceipt.egressPermitted",
+            "rid": "ri.CardLifecycleEvent.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "event": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Event",
+            "rid": "ri.CardLifecycleEvent.event",
             "status": {
               "type": "active"
             },
@@ -1182,7 +2253,19 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CardIssuingReceipt.executionMode",
+            "rid": "ri.CardLifecycleEvent.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fromStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FromStatus",
+            "rid": "ri.CardLifecycleEvent.fromStatus",
             "status": {
               "type": "active"
             },
@@ -1194,7 +2277,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CardIssuingReceipt.governanceStatus",
+            "rid": "ri.CardLifecycleEvent.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lifecycleEventId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LifecycleEventId",
+            "rid": "ri.CardLifecycleEvent.lifecycleEventId",
             "status": {
               "type": "active"
             },
@@ -1206,19 +2301,7 @@
               "type": "string"
             },
             "displayName": "OntologyVerificationState",
-            "rid": "ri.CardIssuingReceipt.ontologyVerificationState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "receiptId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptId",
-            "rid": "ri.CardIssuingReceipt.receiptId",
+            "rid": "ri.CardLifecycleEvent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1230,43 +2313,19 @@
               "type": "string"
             },
             "displayName": "RepositoryAnchorId",
-            "rid": "ri.CardIssuingReceipt.repositoryAnchorId",
+            "rid": "ri.CardLifecycleEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rootCid": {
+          "toStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RootCid",
-            "rid": "ri.CardIssuingReceipt.rootCid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "schemeEntryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SchemeEntryId",
-            "rid": "ri.CardIssuingReceipt.schemeEntryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "storageBackend": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StorageBackend",
-            "rid": "ri.CardIssuingReceipt.storageBackend",
+            "displayName": "ToStatus",
+            "rid": "ri.CardLifecycleEvent.toStatus",
             "status": {
               "type": "active"
             },
@@ -1278,7 +2337,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CardIssuingReceipt.updatedAt",
+            "rid": "ri.CardLifecycleEvent.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1290,19 +2349,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CardIssuingReceipt.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.CardIssuingReceipt.verifiedAt",
+            "rid": "ri.CardLifecycleEvent.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1310,13 +2357,13 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CardIssuingReceipt",
+        "rid": "ri.CardLifecycleEvent",
         "status": "ACTIVE",
-        "titleProperty": "receiptId"
+        "titleProperty": "lifecycleEventId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "CardIssuingSchemeEntry": {
+    "CardholderAccount": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
         "gov.DomainGovernedArtifact": {
@@ -1328,19 +2375,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "conceptNodes",
+          "apiName": "issuedCards",
           "cardinality": "MANY",
-          "displayName": "conceptNodes",
-          "linkTypeRid": "ri.CardIssuingSchemeEntry.scheme-to-concept-nodes.CardIssuingConceptNode",
-          "objectTypeApiName": "CardIssuingConceptNode",
+          "displayName": "issuedCards",
+          "linkTypeRid": "ri.CardholderAccount.cardholder-to-issued-cards.IssuedCard",
+          "objectTypeApiName": "IssuedCard",
           "status": "ACTIVE"
         },
         {
-          "apiName": "persistenceReceipts",
+          "apiName": "authorizations",
           "cardinality": "MANY",
-          "displayName": "persistenceReceipts",
-          "linkTypeRid": "ri.CardIssuingSchemeEntry.scheme-to-receipts.CardIssuingReceipt",
-          "objectTypeApiName": "CardIssuingReceipt",
+          "displayName": "authorizations",
+          "linkTypeRid": "ri.CardholderAccount.cardholder-to-authorizations.IssuerAuthorization",
+          "objectTypeApiName": "IssuerAuthorization",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "lifecycleEvents",
+          "cardinality": "MANY",
+          "displayName": "lifecycleEvents",
+          "linkTypeRid": "ri.CardholderAccount.cardholder-to-lifecycle-events.CardLifecycleEvent",
+          "objectTypeApiName": "CardLifecycleEvent",
           "status": "ACTIVE"
         },
         {
@@ -1348,40 +2403,52 @@
           "cardinality": "ONE",
           "displayName": "repositoryAnchor",
           "foreignKeyPropertyApiName": "repositoryAnchorId",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.card-issuing-to-repository-anchor.CardIssuingSchemeEntry",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.card-issuing-to-repository-anchor.CardholderAccount",
           "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "canonicalScheme",
+          "apiName": "canonicalDomain",
           "cardinality": "ONE",
-          "displayName": "canonicalScheme",
+          "displayName": "canonicalDomain",
           "foreignKeyPropertyApiName": "canonicalTargetId",
-          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.card-issuing-to-canonical-parent.CardIssuingSchemeEntry",
-          "objectTypeApiName": "oac.BunruiTaikeiScheme",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.card-issuing-to-canonical-parent.CardholderAccount",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CardIssuingSchemeEntry",
+        "apiName": "CardholderAccount",
         "datasources": [],
-        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (CARD-ISSUING).",
-        "displayName": "CARD-ISSUING Scheme Entry",
+        "description": "Cardholder intake record for BIN sponsorship and tokenized card issuance. Stores a tokenized cardRef only; a raw PAN is never persisted (ADR-0093).",
+        "displayName": "Cardholder Account",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "schemeEntryId",
+        "primaryKey": "cardholderId",
         "properties": {
-          "canonicalParentScheme": {
+          "availableBalanceMinor": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AvailableBalanceMinor",
+            "rid": "ri.CardholderAccount.availableBalanceMinor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bin": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalParentScheme",
-            "rid": "ri.CardIssuingSchemeEntry.canonicalParentScheme",
+            "displayName": "Bin",
+            "rid": "ri.CardholderAccount.bin",
             "status": {
               "type": "active"
             },
@@ -1393,19 +2460,43 @@
               "type": "string"
             },
             "displayName": "CanonicalTargetId",
-            "rid": "ri.CardIssuingSchemeEntry.canonicalTargetId",
+            "rid": "ri.CardholderAccount.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "codebookDigest": {
+          "cardIssued": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CardIssued",
+            "rid": "ri.CardholderAccount.cardIssued",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cardRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CodebookDigest",
-            "rid": "ri.CardIssuingSchemeEntry.codebookDigest",
+            "displayName": "CardRef",
+            "rid": "ri.CardholderAccount.cardRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cardholderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CardholderId",
+            "rid": "ri.CardholderAccount.cardholderId",
             "status": {
               "type": "active"
             },
@@ -1417,7 +2508,43 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CardIssuingSchemeEntry.createdAt",
+            "rid": "ri.CardholderAccount.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creditLimitMinor": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CreditLimitMinor",
+            "rid": "ri.CardholderAccount.creditLimitMinor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dailyLimitMinor": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DailyLimitMinor",
+            "rid": "ri.CardholderAccount.dailyLimitMinor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dailySpendUsedMinor": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DailySpendUsedMinor",
+            "rid": "ri.CardholderAccount.dailySpendUsedMinor",
             "status": {
               "type": "active"
             },
@@ -1429,7 +2556,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CardIssuingSchemeEntry.egressPermitted",
+            "rid": "ri.CardholderAccount.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1441,7 +2568,31 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CardIssuingSchemeEntry.executionMode",
+            "rid": "ri.CardholderAccount.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fundingAccountRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FundingAccountRef",
+            "rid": "ri.CardholderAccount.fundingAccountRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fundingVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "FundingVerified",
+            "rid": "ri.CardholderAccount.fundingVerified",
             "status": {
               "type": "active"
             },
@@ -1453,7 +2604,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CardIssuingSchemeEntry.governanceStatus",
+            "rid": "ri.CardholderAccount.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jurisdictionIso3": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "JurisdictionIso3",
+            "rid": "ri.CardholderAccount.jurisdictionIso3",
             "status": {
               "type": "active"
             },
@@ -1465,7 +2628,7 @@
               "type": "string"
             },
             "displayName": "OntologyVerificationState",
-            "rid": "ri.CardIssuingSchemeEntry.ontologyVerificationState",
+            "rid": "ri.CardholderAccount.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1477,43 +2640,19 @@
               "type": "string"
             },
             "displayName": "RepositoryAnchorId",
-            "rid": "ri.CardIssuingSchemeEntry.repositoryAnchorId",
+            "rid": "ri.CardholderAccount.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "revisionLabel": {
+          "status": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RevisionLabel",
-            "rid": "ri.CardIssuingSchemeEntry.revisionLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "schemeCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SchemeCode",
-            "rid": "ri.CardIssuingSchemeEntry.schemeCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "schemeEntryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SchemeEntryId",
-            "rid": "ri.CardIssuingSchemeEntry.schemeEntryId",
+            "displayName": "Status",
+            "rid": "ri.CardholderAccount.status",
             "status": {
               "type": "active"
             },
@@ -1525,7 +2664,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CardIssuingSchemeEntry.updatedAt",
+            "rid": "ri.CardholderAccount.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1537,7 +2676,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CardIssuingSchemeEntry.validationDigest",
+            "rid": "ri.CardholderAccount.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1545,9 +2684,593 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CardIssuingSchemeEntry",
+        "rid": "ri.CardholderAccount",
         "status": "ACTIVE",
-        "titleProperty": "schemeEntryId"
+        "titleProperty": "cardholderId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DisputeInitiation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DisputeInitiation",
+        "datasources": [],
+        "description": "Issuer dispute initiation record against an approved authorization. Initiating is an actuation op.",
+        "displayName": "Dispute Initiation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "transactionId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DisputeInitiation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DisputeInitiation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DisputeInitiation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DisputeInitiation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DisputeInitiation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DisputeInitiation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Reason",
+            "rid": "ri.DisputeInitiation.reason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DisputeInitiation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.DisputeInitiation.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transactionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransactionId",
+            "rid": "ri.DisputeInitiation.transactionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DisputeInitiation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DisputeInitiation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DisputeInitiation",
+        "status": "ACTIVE",
+        "titleProperty": "transactionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "IssuedCard": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "cardholder",
+          "cardinality": "ONE",
+          "displayName": "cardholder",
+          "foreignKeyPropertyApiName": "cardholderId",
+          "linkTypeRid": "ri.CardholderAccount.cardholder-to-issued-cards.IssuedCard",
+          "objectTypeApiName": "CardholderAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "IssuedCard",
+        "datasources": [],
+        "description": "Tokenized issued-card record. Holds only the tokenized cardRef and masked reference; raw PAN digits are never stored.",
+        "displayName": "Issued Card",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "cardRef",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IssuedCard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cardRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CardRef",
+            "rid": "ri.IssuedCard.cardRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cardholderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CardholderId",
+            "rid": "ri.IssuedCard.cardholderId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.IssuedCard.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.IssuedCard.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.IssuedCard.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IssuedCard.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maskedReference": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaskedReference",
+            "rid": "ri.IssuedCard.maskedReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IssuedCard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IssuedCard.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.IssuedCard.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.IssuedCard.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.IssuedCard.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.IssuedCard",
+        "status": "ACTIVE",
+        "titleProperty": "cardRef"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "IssuerAuthorization": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "cardholder",
+          "cardinality": "ONE",
+          "displayName": "cardholder",
+          "foreignKeyPropertyApiName": "cardholderId",
+          "linkTypeRid": "ri.CardholderAccount.cardholder-to-authorizations.IssuerAuthorization",
+          "objectTypeApiName": "CardholderAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "IssuerAuthorization",
+        "datasources": [],
+        "description": "Issuer authorization decision record (approve/decline) with amount and MCC. Deciding is an actuation op.",
+        "displayName": "Issuer Authorization",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "transactionId",
+        "properties": {
+          "amountMinor": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AmountMinor",
+            "rid": "ri.IssuerAuthorization.amountMinor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IssuerAuthorization.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cardholderId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CardholderId",
+            "rid": "ri.IssuerAuthorization.cardholderId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.IssuerAuthorization.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Decision",
+            "rid": "ri.IssuerAuthorization.decision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.IssuerAuthorization.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.IssuerAuthorization.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IssuerAuthorization.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mcc": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Mcc",
+            "rid": "ri.IssuerAuthorization.mcc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IssuerAuthorization.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IssuerAuthorization.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transactionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransactionId",
+            "rid": "ri.IssuerAuthorization.transactionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.IssuerAuthorization.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.IssuerAuthorization.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.IssuerAuthorization",
+        "status": "ACTIVE",
+        "titleProperty": "transactionId"
       },
       "sharedPropertyTypeMapping": {}
     },
@@ -1559,8 +3282,8 @@
           "apiName": "cardIssuingGovernedRecords",
           "cardinality": "MANY",
           "displayName": "cardIssuingGovernedRecords",
-          "linkTypeRid": "ri.gov.RepositoryAnchor.card-issuing-to-repository-anchor.CardIssuingSchemeEntry",
-          "objectTypeApiName": "CardIssuingSchemeEntry",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.card-issuing-to-repository-anchor.CardholderAccount",
+          "objectTypeApiName": "CardholderAccount",
           "status": "ACTIVE"
         }
       ],
@@ -1620,50 +3343,50 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "oac.BunruiTaikeiScheme": {
+    "oac.SekaiShushuDomain": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "cardIssuingSchemeItems",
+          "apiName": "cardIssuingDomainItems",
           "cardinality": "MANY",
-          "displayName": "cardIssuingSchemeItems",
-          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.card-issuing-to-canonical-parent.CardIssuingSchemeEntry",
-          "objectTypeApiName": "CardIssuingSchemeEntry",
+          "displayName": "cardIssuingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.card-issuing-to-canonical-parent.CardholderAccount",
+          "objectTypeApiName": "CardholderAccount",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "oac.BunruiTaikeiScheme",
+        "apiName": "oac.SekaiShushuDomain",
         "datasources": [],
-        "displayName": "Bunrui Taikei Scheme",
+        "displayName": "Sekai Shushu Domain",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "schemeId",
+        "primaryKey": "domainId",
         "properties": {
           "canonicalCode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Canonical Code",
-            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemeId": {
+          "domainId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Canonical Parent ID",
-            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
             "status": {
               "type": "active"
             },
@@ -1671,17 +3394,17 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.oac.BunruiTaikeiScheme",
+        "rid": "ri.oac.SekaiShushuDomain",
         "status": "ACTIVE",
-        "titleProperty": "schemeId"
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiCardIssuing",
-    "description": "CARD-ISSUING: cloud-itonami-card-issuing",
-    "displayName": "CARD-ISSUING Canonical Taxonomy",
+    "description": "Card issuing domain ontology: BIN sponsorship, tokenized card issuance, issuer authorization, lifecycle and dispute initiation under the cardissuing governor/phase invariants.",
+    "displayName": "Card Issuing Domain",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-card-iss-v1"
   },
   "queryTypes": {},

@@ -4,7 +4,7 @@
   "category": "other",
   "status": "hypothesis",
   "operation": "keep",
-  "reason": "fleet-labelled-taxonomy-without-codebook-code",
+  "reason": "domain-actor-osdk-replacing-taxonomy-stub",
   "deterministic": false,
   "codebookSha256": null,
   "codebookNodes": [],
