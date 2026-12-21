@@ -8,14 +8,14 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerConceptNode {
+export namespace decideAuthorization {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalLabel: {
-      displayName: 'CanonicalLabel';
+    amountMinor: {
+      displayName: 'AmountMinor';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     canonicalTargetId: {
       displayName: 'CanonicalTargetId';
@@ -23,14 +23,8 @@ export namespace registerConceptNode {
       nullable: true;
       type: 'string';
     };
-    classificationCode: {
-      displayName: 'ClassificationCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    conceptNodeId: {
-      displayName: 'ConceptNodeId';
+    cardholderId: {
+      displayName: 'CardholderId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,6 +34,12 @@ export namespace registerConceptNode {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    decision: {
+      displayName: 'Decision';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,20 +59,20 @@ export namespace registerConceptNode {
       nullable: false;
       type: 'string';
     };
-    hierarchyDepth: {
-      displayName: 'HierarchyDepth';
+    humanApprovalRef: {
+      displayName: 'HumanApprovalRef';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    mcc: {
+      displayName: 'Mcc';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     ontologyVerificationState: {
       displayName: 'OntologyVerificationState';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    parentConceptCode: {
-      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -83,10 +83,10 @@ export namespace registerConceptNode {
       nullable: true;
       type: 'string';
     };
-    schemeEntryId: {
-      displayName: 'SchemeEntryId';
+    transactionId: {
+      displayName: 'TransactionId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -104,18 +104,18 @@ export namespace registerConceptNode {
   };
 
   /**
-   * Deterministically register a CARD-ISSUING concept node from the official codebook.
+   * ACTUATION: record an issuer authorization decision. Requires a human approval receipt; never auto-commits.
    */
   export interface Params {
-    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+    readonly amountMinor: ActionParam.PrimitiveType<'integer'>;
 
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
+    readonly cardholderId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly decision: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -123,15 +123,15 @@ export namespace registerConceptNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
+    readonly humanApprovalRef: ActionParam.PrimitiveType<'string'>;
+
+    readonly mcc: ActionParam.PrimitiveType<'string'>;
 
     readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly transactionId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace registerConceptNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deterministically register a CARD-ISSUING concept node from the official codebook.
+     * ACTUATION: record an issuer authorization decision. Requires a human approval receipt; never auto-commits.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerConceptNode.Params,
+      args: decideAuthorization.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerConceptNode.Params>,
+      args: ReadonlyArray<decideAuthorization.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Deterministically register a CARD-ISSUING concept node from the official codebook.
+ * ACTUATION: record an issuer authorization decision. Requires a human approval receipt; never auto-commits.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"integer">} amountMinor
  * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
- * @param {ActionParam.PrimitiveType<"string">} classificationCode
- * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
+ * @param {ActionParam.PrimitiveType<"string">} cardholderId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} decision
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} humanApprovalRef
+ * @param {ActionParam.PrimitiveType<"string">} mcc
  * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
- * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
  * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
- * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
+ * @param {ActionParam.PrimitiveType<"string">} transactionId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
+export interface decideAuthorization extends ActionDefinition<decideAuthorization.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerConceptNode';
-    description: 'Deterministically register a CARD-ISSUING concept node from the official codebook.';
-    displayName: 'Register Concept Node';
+    apiName: 'decideAuthorization';
+    description: 'ACTUATION: record an issuer authorization decision. Requires a human approval receipt; never auto-commits.';
+    displayName: 'Decide Authorization';
     modifiedEntities: {
-      CardIssuingConceptNode: {
+      IssuerAuthorization: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerConceptNode.ParamsDefinition;
-    rid: 'ri.action.register-concept-node';
+    parameters: decideAuthorization.ParamsDefinition;
+    rid: 'ri.action.decide-authorization';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-concept-node';
+    unsanitizedApiName: 'decide-authorization';
 
-    signatures: registerConceptNode.Signatures;
+    signatures: decideAuthorization.Signatures;
   };
-  apiName: 'registerConceptNode';
+  apiName: 'decideAuthorization';
   type: 'action';
-  unsanitizedApiName: 'register-concept-node';
+  unsanitizedApiName: 'decide-authorization';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerConceptNode: registerConceptNode = {
-  apiName: 'registerConceptNode',
+export const decideAuthorization: decideAuthorization = {
+  apiName: 'decideAuthorization',
   type: 'action',
-  unsanitizedApiName: 'register-concept-node',
+  unsanitizedApiName: 'decide-authorization',
   osdkMetadata: $osdkMetadata,
 };

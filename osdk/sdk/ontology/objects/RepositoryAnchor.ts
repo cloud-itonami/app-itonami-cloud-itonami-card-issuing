@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardIssuingSchemeEntry } from './CardIssuingSchemeEntry.js';
+import type { CardholderAccount } from './CardholderAccount.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +19,7 @@ export namespace RepositoryAnchor {
   export type PropertyKeys = 'org' | 'repoId' | 'verificationState';
 
   export interface Links {
-    readonly cardIssuingGovernedRecords: CardIssuingSchemeEntry.ObjectSet;
+    readonly cardIssuingGovernedRecords: CardholderAccount.ObjectSet;
   }
 
   export interface Props {
@@ -82,7 +82,7 @@ export interface RepositoryAnchor extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
-      cardIssuingGovernedRecords: $ObjectMetadata.Link<CardIssuingSchemeEntry, true>;
+      cardIssuingGovernedRecords: $ObjectMetadata.Link<CardholderAccount, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'repoId';

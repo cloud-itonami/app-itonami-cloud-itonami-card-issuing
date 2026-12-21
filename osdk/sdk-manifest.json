@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-card-iss-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiCardIssuing",
-  "ontologySha256": "308067c946f27a7ef59f7c42bdfae2bf44e4774ffcba4fb90c010ab10555a391",
-  "ontologyMetadataSha256": "009c8379e3f79bd55480c29d2fabde0f9bde65333874364b71741029c21a83a0",
-  "sdkTreeSha256": "a5702e541df7b066de3920438455f90bb144f1aafa4ddcbbfac5ab65e56475a5",
-  "fileCount": 17,
+  "ontologySha256": "619d3f54cf28ea3ae7c6c204fab3484aa117ad99f66f26fb4bd86827b545f394",
+  "ontologyMetadataSha256": "8161f8d2f3ee9a4da0f917d6aa2dc4cc8d80f4c37463d2ac86db361a725e5b94",
+  "sdkTreeSha256": "700d4f7a3ff7bb7bd33fdaa741bbb24ebc58cfc51dd7b3e924b3b4d06402632c",
+  "fileCount": 25,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,23 +12,43 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "e29ede809a1c5ca8eeb63a94af8cf9e5d4a699f88069978d82620f46bae2aaad"
+      "sha256": "56535a3dfc04b940cab78f48802202bce1ed192c17d502eb0a95ff1b645b790d"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
+      "sha256": "c25610524217a3f32e27269a0e9ee3f594d21129d841a16307923066256d4a5f"
     },
     {
-      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
-      "sha256": "124857a2dd0413bc7cc074089a37fede94f680604fcb1d1fb8dabee20996640c"
+      "path": "sdk/ontology/actions/assessBinJurisdiction.ts",
+      "sha256": "cedbdf0880d18d74671b3d81a69b62a99fa819370445e15b47cb4955e67c91ce"
     },
     {
-      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
-      "sha256": "4ffcd45a56474b13ffa7932f34a9cfd1836ef722281e10e4767aeb79642b43da"
+      "path": "sdk/ontology/actions/decideAuthorization.ts",
+      "sha256": "928a8f5ef4c577faa2ada8fff7ae3e9e8a2ecbb63ed3a7027401b5cbd093bc6e"
     },
     {
-      "path": "sdk/ontology/actions/registerConceptNode.ts",
-      "sha256": "0f7ce804e0b13a84dabcd913b3b6d7da7de10eda9a60c636b4597fff632cce4e"
+      "path": "sdk/ontology/actions/initiateIssuerDispute.ts",
+      "sha256": "017bb6e2a573ad79cfa79eec1cd3e13785a7330242d91bdc5d4f95c74731ebdb"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeCardholder.ts",
+      "sha256": "41918520f6f5091ef38657236de4ba6c144f7cec2a3c30c53024fc17541f4fd5"
+    },
+    {
+      "path": "sdk/ontology/actions/issueTokenizedCard.ts",
+      "sha256": "0e435452ec6136a22b255e5ce8e07a01d4b486bd7aa613d6e36a82a333d517b8"
+    },
+    {
+      "path": "sdk/ontology/actions/screenKycSanctions.ts",
+      "sha256": "55383fa2c5dc83501d0132d1c3efe2d691949881ab62acc3637c2505aa94f29c"
+    },
+    {
+      "path": "sdk/ontology/actions/sponsorBinProgram.ts",
+      "sha256": "bdb6041dbab56e6116fd6d1d78339d63ef9e336ace2359d7d7187d90df22798f"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionCardLifecycle.ts",
+      "sha256": "60bfe12ff06c0c8550309cd416d6d3645cec0088d82d51907f681808d6a3a3d3"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -44,31 +64,43 @@
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "ffde45c967909dae855d3a53bf5ae924760716176be3894bce562c3f9e6fb50d"
+      "sha256": "225882dd779e0c367d9d1db12b81236978fc5e733b4832a716b4c1ea307f0296"
     },
     {
-      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
-      "sha256": "4abbcba2c7a2c90717fb6f37a16e194ae0d1c397316742fe31e017721cf60db2"
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "d86a02006e3b3e4f78eafc28374dcb79f04b3135dbfa94579ac892367982300c"
     },
     {
-      "path": "sdk/ontology/objects/CardIssuingConceptNode.ts",
-      "sha256": "5d68889ebb7817c8fe3fd1a09b093a54a90f4ae5fc615fa2084d10bd4a63d5f4"
+      "path": "sdk/ontology/objects/BinProgram.ts",
+      "sha256": "5850289d3ef05005ffde9bc356c6dfc77d85a887030201f895c4f96e47e59af9"
     },
     {
-      "path": "sdk/ontology/objects/CardIssuingCrosswalkEdge.ts",
-      "sha256": "6d0b011f0e91ce54fd7a58d402fb63df484d64238c327866bfe2c2a3f552b220"
+      "path": "sdk/ontology/objects/CardLifecycleEvent.ts",
+      "sha256": "c3e7e4f3d50b49ce3144633aba73628d3b09de1b968a80252c737bd3c8f809c0"
     },
     {
-      "path": "sdk/ontology/objects/CardIssuingReceipt.ts",
-      "sha256": "62b0d20c4e879324d07bfd310d9e8ebff790d9c0dde26f4ee61a4e9b41ae5d1f"
+      "path": "sdk/ontology/objects/CardholderAccount.ts",
+      "sha256": "c4f951b20355f9748e9045d4c2604096636c4211b6c600351e0caa4737620897"
     },
     {
-      "path": "sdk/ontology/objects/CardIssuingSchemeEntry.ts",
-      "sha256": "6b3d4e818f7bbbe21571eb21886a03bed8a9714725cb5a1b337db53d2ea4175f"
+      "path": "sdk/ontology/objects/DisputeInitiation.ts",
+      "sha256": "e2ec10751b8b36559eefa1c8e7a1d7d75590bb32e0064959c88530cf5260f33b"
+    },
+    {
+      "path": "sdk/ontology/objects/IssuedCard.ts",
+      "sha256": "f377ae925a4e17157cee907b52df7665ad6de33d0a5ea1c5992e1a6bcbc19631"
+    },
+    {
+      "path": "sdk/ontology/objects/IssuerAuthorization.ts",
+      "sha256": "05a1132333108b51526ca50bcd460a3651ffa077d3ff38ce0eec23700f2e6480"
     },
     {
       "path": "sdk/ontology/objects/RepositoryAnchor.ts",
-      "sha256": "815b1015c33354125ded2ed607d4ac2cc519c8245266c387929a0eb90e1a3fca"
+      "sha256": "1a4f2e187135d6b387c00b6f847250192b176483ae5eddd02b43f408af8f09ed"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "663b3f580aaa25fb82a87445269ea2cee1556af2cafa7ac7c48bf46b531ec6c1"
     },
     {
       "path": "sdk/ontology/queries.ts",

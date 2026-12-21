@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardIssuingSchemeEntry } from './CardIssuingSchemeEntry.js';
+import type { CardholderAccount } from './CardholderAccount.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,25 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CardIssuingReceipt {
+export namespace CardLifecycleEvent {
   export type PropertyKeys =
     | 'canonicalTargetId'
+    | 'cardholderId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'event'
     | 'executionMode'
+    | 'fromStatus'
     | 'governanceStatus'
+    | 'lifecycleEventId'
     | 'ontologyVerificationState'
-    | 'receiptId'
     | 'repositoryAnchorId'
-    | 'rootCid'
-    | 'schemeEntryId'
-    | 'storageBackend'
+    | 'toStatus'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'validationDigest';
 
   export interface Links {
-    readonly schemeEntry: $SingleLinkAccessor<CardIssuingSchemeEntry>;
+    readonly cardholder: $SingleLinkAccessor<CardholderAccount>;
   }
 
   export interface Props {
@@ -43,6 +43,12 @@ export namespace CardIssuingReceipt {
      *   display name: 'CanonicalTargetId'
      */
     readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CardholderId'
+     */
+    readonly cardholderId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +64,21 @@ export namespace CardIssuingReceipt {
     /**
      *   property status: active
      *
+     *   display name: 'Event'
+     */
+    readonly event: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FromStatus'
+     */
+    readonly fromStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +88,15 @@ export namespace CardIssuingReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'OntologyVerificationState'
+     *   display name: 'LifecycleEventId'
      */
-    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    readonly lifecycleEventId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receiptId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,21 +106,9 @@ export namespace CardIssuingReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'RootCid'
+     *   display name: 'ToStatus'
      */
-    readonly rootCid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SchemeEntryId'
-     */
-    readonly schemeEntryId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StorageBackend'
-     */
-    readonly storageBackend: $PropType['string'] | undefined;
+    readonly toStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,44 +121,38 @@ export namespace CardIssuingReceipt {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CardIssuingReceipt, CardIssuingReceipt.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CardLifecycleEvent, CardLifecycleEvent.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingReceipt.Props = keyof CardIssuingReceipt.Props,
-  > = $Osdk.Instance<CardIssuingReceipt, OPTIONS, K>;
+    K extends keyof CardLifecycleEvent.Props = keyof CardLifecycleEvent.Props,
+  > = $Osdk.Instance<CardLifecycleEvent, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingReceipt.Props = keyof CardIssuingReceipt.Props,
+    K extends keyof CardLifecycleEvent.Props = keyof CardLifecycleEvent.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CardIssuingReceipt extends $ObjectTypeDefinition {
+export interface CardLifecycleEvent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CardIssuingReceipt';
-  primaryKeyApiName: 'receiptId';
+  apiName: 'CardLifecycleEvent';
+  primaryKeyApiName: 'lifecycleEventId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CardIssuingReceipt.ObjectSet;
-    props: CardIssuingReceipt.Props;
-    linksType: CardIssuingReceipt.Links;
-    strictProps: CardIssuingReceipt.StrictProps;
-    requiredProps: 'receiptId';
-    apiName: 'CardIssuingReceipt';
-    description: 'Content-addressed CARv2 / B2 persistence receipt for CARD-ISSUING.';
-    displayName: 'CARD-ISSUING Yataverse Receipt';
+    objectSet: CardLifecycleEvent.ObjectSet;
+    props: CardLifecycleEvent.Props;
+    linksType: CardLifecycleEvent.Links;
+    strictProps: CardLifecycleEvent.StrictProps;
+    requiredProps: 'lifecycleEventId';
+    apiName: 'CardLifecycleEvent';
+    description: 'Lifecycle transition history (activate/block/reissue/close) for an issued tokenized card.';
+    displayName: 'Card Lifecycle Event';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,10 +166,10 @@ export interface CardIssuingReceipt extends $ObjectTypeDefinition {
       'gov.DomainGovernedArtifact': {};
     };
     links: {
-      schemeEntry: $ObjectMetadata.Link<CardIssuingSchemeEntry, false>;
+      cardholder: $ObjectMetadata.Link<CardholderAccount, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'lifecycleEventId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -178,6 +178,12 @@ export interface CardIssuingReceipt extends $ObjectTypeDefinition {
        *   display name: 'CanonicalTargetId'
        */
       canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CardholderId'
+       */
+      cardholderId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +199,21 @@ export interface CardIssuingReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Event'
+       */
+      event: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FromStatus'
+       */
+      fromStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,15 +223,15 @@ export interface CardIssuingReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OntologyVerificationState'
+       *   display name: 'LifecycleEventId'
        */
-      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      lifecycleEventId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'OntologyVerificationState'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,21 +241,9 @@ export interface CardIssuingReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RootCid'
+       *   display name: 'ToStatus'
        */
-      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SchemeEntryId'
-       */
-      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StorageBackend'
-       */
-      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      toStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,28 +256,22 @@ export interface CardIssuingReceipt extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CardIssuingReceipt';
+    rid: 'ri.CardLifecycleEvent';
     status: 'ACTIVE';
-    titleProperty: 'receiptId';
+    titleProperty: 'lifecycleEventId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CardIssuingReceipt = {
+export const CardLifecycleEvent = {
   type: 'object',
-  apiName: 'CardIssuingReceipt',
+  apiName: 'CardLifecycleEvent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'lifecycleEventId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CardIssuingReceipt',
+    rid: 'ri.CardLifecycleEvent',
   },
-} satisfies CardIssuingReceipt & { internalDoNotUseMetadata: { rid: string } } as CardIssuingReceipt;
+} satisfies CardLifecycleEvent & { internalDoNotUseMetadata: { rid: string } } as CardLifecycleEvent;

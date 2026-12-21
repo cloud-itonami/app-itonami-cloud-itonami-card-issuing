@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CardIssuingConceptNode } from './CardIssuingConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +14,22 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CardIssuingCrosswalkEdge {
+export namespace DisputeInitiation {
   export type PropertyKeys =
     | 'canonicalTargetId'
-    | 'conceptNodeId'
     | 'createdAt'
-    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mappingRelation'
     | 'ontologyVerificationState'
+    | 'reason'
     | 'repositoryAnchorId'
-    | 'targetConceptCode'
-    | 'targetSchemeCode'
+    | 'status'
+    | 'transactionId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly sourceConcept: $SingleLinkAccessor<CardIssuingConceptNode>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
@@ -46,21 +41,9 @@ export namespace CardIssuingCrosswalkEdge {
     /**
      *   property status: active
      *
-     *   display name: 'ConceptNodeId'
-     */
-    readonly conceptNodeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrosswalkEdgeId'
-     */
-    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,15 +65,15 @@ export namespace CardIssuingCrosswalkEdge {
     /**
      *   property status: active
      *
-     *   display name: 'MappingRelation'
-     */
-    readonly mappingRelation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'OntologyVerificationState'
      */
     readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Reason'
+     */
+    readonly reason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,15 +83,15 @@ export namespace CardIssuingCrosswalkEdge {
     /**
      *   property status: active
      *
-     *   display name: 'TargetConceptCode'
+     *   display name: 'Status'
      */
-    readonly targetConceptCode: $PropType['string'] | undefined;
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetSchemeCode'
+     *   display name: 'TransactionId'
      */
-    readonly targetSchemeCode: $PropType['string'] | undefined;
+    readonly transactionId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -124,35 +107,35 @@ export namespace CardIssuingCrosswalkEdge {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CardIssuingCrosswalkEdge, CardIssuingCrosswalkEdge.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<DisputeInitiation, DisputeInitiation.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingCrosswalkEdge.Props = keyof CardIssuingCrosswalkEdge.Props,
-  > = $Osdk.Instance<CardIssuingCrosswalkEdge, OPTIONS, K>;
+    K extends keyof DisputeInitiation.Props = keyof DisputeInitiation.Props,
+  > = $Osdk.Instance<DisputeInitiation, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CardIssuingCrosswalkEdge.Props = keyof CardIssuingCrosswalkEdge.Props,
+    K extends keyof DisputeInitiation.Props = keyof DisputeInitiation.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
+export interface DisputeInitiation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CardIssuingCrosswalkEdge';
-  primaryKeyApiName: 'crosswalkEdgeId';
+  apiName: 'DisputeInitiation';
+  primaryKeyApiName: 'transactionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CardIssuingCrosswalkEdge.ObjectSet;
-    props: CardIssuingCrosswalkEdge.Props;
-    linksType: CardIssuingCrosswalkEdge.Links;
-    strictProps: CardIssuingCrosswalkEdge.StrictProps;
-    requiredProps: 'crosswalkEdgeId';
-    apiName: 'CardIssuingCrosswalkEdge';
-    description: 'Deterministic typed crosswalk link connecting CARD-ISSUING concepts to external registries.';
-    displayName: 'CARD-ISSUING Crosswalk Edge';
+    objectSet: DisputeInitiation.ObjectSet;
+    props: DisputeInitiation.Props;
+    linksType: DisputeInitiation.Links;
+    strictProps: DisputeInitiation.StrictProps;
+    requiredProps: 'transactionId';
+    apiName: 'DisputeInitiation';
+    description: 'Issuer dispute initiation record against an approved authorization. Initiating is an actuation op.';
+    displayName: 'Dispute Initiation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -165,11 +148,9 @@ export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
     inverseInterfaceMap: {
       'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      sourceConcept: $ObjectMetadata.Link<CardIssuingConceptNode, false>;
-    };
+    links: {};
     pluralDisplayName: '';
-    primaryKeyApiName: 'crosswalkEdgeId';
+    primaryKeyApiName: 'transactionId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -181,21 +162,9 @@ export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConceptNodeId'
-       */
-      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrosswalkEdgeId'
-       */
-      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,15 +186,15 @@ export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MappingRelation'
-       */
-      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'OntologyVerificationState'
        */
       ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Reason'
+       */
+      reason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,15 +204,15 @@ export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetConceptCode'
+       *   display name: 'Status'
        */
-      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetSchemeCode'
+       *   display name: 'TransactionId'
        */
-      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      transactionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +226,21 @@ export interface CardIssuingCrosswalkEdge extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CardIssuingCrosswalkEdge';
+    rid: 'ri.DisputeInitiation';
     status: 'ACTIVE';
-    titleProperty: 'crosswalkEdgeId';
+    titleProperty: 'transactionId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CardIssuingCrosswalkEdge = {
+export const DisputeInitiation = {
   type: 'object',
-  apiName: 'CardIssuingCrosswalkEdge',
+  apiName: 'DisputeInitiation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crosswalkEdgeId',
+  primaryKeyApiName: 'transactionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CardIssuingCrosswalkEdge',
+    rid: 'ri.DisputeInitiation',
   },
-} satisfies CardIssuingCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as CardIssuingCrosswalkEdge;
+} satisfies DisputeInitiation & { internalDoNotUseMetadata: { rid: string } } as DisputeInitiation;

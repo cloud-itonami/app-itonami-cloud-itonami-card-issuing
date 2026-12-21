@@ -16,6 +16,36 @@ import {
   type ExecutionMode,
 } from "./constants.mts";
 import { $Actions, $Interfaces, $Objects, $ontologyRid } from "./sdk/dist/index.js";
+import {
+  CardIssuingDomain,
+  JURISDICTION_CATALOG,
+  RAW_PAN_PATTERN,
+  actuationValidationDigest,
+  getJurisdictionCoverage,
+  luhnValid,
+  tokenizeSyntheticPan,
+} from "./domain.mts";
+import { SqliteCardIssuingStore } from "./sqlite-store.mts";
+
+export {
+  CardIssuingDomain,
+  JURISDICTION_CATALOG,
+  RAW_PAN_PATTERN,
+  actuationValidationDigest,
+  getJurisdictionCoverage,
+  luhnValid,
+  tokenizeSyntheticPan,
+} from "./domain.mts";
+export { SqliteCardIssuingStore } from "./sqlite-store.mts";
+export {
+  LiveCardSchemeRailAdapter,
+  SandboxCardRailAdapter,
+  LIVE_RAIL_GATE,
+  SUPPORTED_MTIS,
+  decodeIso8583,
+  encodeIso8583,
+  evaluateAuthorizationPolicy,
+} from "./iso8583-adapter.mts";
 
 const osdkDir = import.meta.dirname;
 const SECRET_PATTERNS = [
@@ -28,18 +58,7 @@ const SECRET_PATTERNS = [
 ];
 
 const FORBIDDEN_CREDENTIAL_KEYS = new Set([
-  "privatekey",
-  "private_key",
-  "passphrase",
-  "secret",
-  "apikey",
-  "api_key",
-  "password",
-  "token",
-  "accesstoken",
-  "access_token",
-  "authorization",
-  "cookie",
+  "privatekey", "private_key", "passphrase", "secret", "apikey", "api_key", "password", "token", "accesstoken", "access_token", "authorization", "cookie",
 ]);
 
 export { $Actions, $Interfaces, $Objects, $ontologyRid };
@@ -57,8 +76,13 @@ export interface ActionReceipt {
 export interface OsdkActionResult {
   readonly ok: boolean;
   readonly reason?: string;
+  readonly escalated?: boolean;
   readonly receipt?: ActionReceipt;
   readonly record?: Record<string, unknown>;
+}
+
+export interface DomainOsdkRuntimeOptions {
+  readonly dbPath?: string;
 }
 
 export function computeValidationDigest(payload: Record<string, unknown>): string {
@@ -87,12 +111,117 @@ export function assertGreenCrossSafe(params: Record<string, unknown>): void {
   }
 }
 
-export function createDomainOsdkRuntime() {
+function containsRawPan(value: unknown): boolean {
+  if (typeof value === "string") return RAW_PAN_PATTERN.test(value);
+  if (Array.isArray(value)) return value.some(containsRawPan);
+  if (value !== null && typeof value === "object") {
+    return Object.values(value as Record<string, unknown>).some(containsRawPan);
+  }
+  return false;
+}
+
+function asRawPanParams(params: Record<string, unknown>): Record<string, unknown> {
+  const copy: Record<string, unknown> = { ...params };
+  const panCandidates = ["cardRef", "maskedReference"];
+  for (const key of panCandidates) {
+    if (typeof copy[key] === "string" && /^tok_/.test(copy[key] as string)) {
+      delete copy[key];
+    }
+  }
+  return copy;
+}
+
+type DomainGuardResult = { ok: boolean; escalated?: boolean; reason?: string };
+
+function invokeDomainGuard(
+  domain: CardIssuingDomain,
+  actionApiName: ActionApiName,
+  params: Record<string, unknown>,
+  humanApprovalRef: string | undefined,
+  validationDigest: string | undefined,
+): DomainGuardResult {
+  switch (actionApiName) {
+    case "intake-cardholder": {
+      const r = domain.intakeCardholder({
+        cardholderId: String(params.cardholderId ?? ""),
+        jurisdiction: String(params.jurisdictionIso3 ?? params.jurisdiction ?? ""),
+        bin: String(params.bin ?? ""),
+        fundingAccountRef: String(params.fundingAccountRef ?? ""),
+        fundingVerified: params.fundingVerified === true,
+        availableBalanceMinor: typeof params.availableBalanceMinor === "number" ? params.availableBalanceMinor : undefined,
+        dailyLimitMinor: typeof params.dailyLimitMinor === "number" ? params.dailyLimitMinor : undefined,
+      });
+      return r;
+    }
+    case "assess-bin-jurisdiction": {
+      const r = domain.assessBinJurisdiction({
+        cardholderId: String(params.cardholderId ?? params.bin ?? ""),
+        iso3: String(params.jurisdictionIso3 ?? params.jurisdiction ?? ""),
+        specBasisCited: typeof params.specBasisRef === "string" && params.specBasisRef.length > 0,
+      });
+      return r;
+    }
+    case "screen-kyc-sanctions": {
+      const verdict = params.decision === "hit" || params.verdict === "hit" ? "hit" : "clear";
+      const r = domain.screenKycSanctions({ cardholderId: String(params.cardholderId ?? ""), verdict });
+      return r;
+    }
+    case "sponsor-bin-program": {
+      const r = domain.sponsorBinProgram({
+        bin: String(params.bin ?? ""),
+        jurisdiction: String(params.jurisdictionIso3 ?? params.jurisdiction ?? ""),
+        humanApprovalRef,
+        validationDigest,
+      });
+      return r;
+    }
+    case "issue-tokenized-card": {
+      const syntheticPan = typeof params.syntheticPan === "string" ? params.syntheticPan : "";
+      const r = domain.issueTokenizedCard({ cardholderId: String(params.cardholderId ?? ""), syntheticPan, humanApprovalRef, validationDigest });
+      return r;
+    }
+    case "decide-authorization": {
+      const r = domain.decideAuthorization({
+        cardholderId: String(params.cardholderId ?? ""),
+        transactionId: String(params.transactionId ?? ""),
+        decision: params.decision === "decline" ? "decline" : "approve",
+        amountMinor: typeof params.amountMinor === "number" ? params.amountMinor : 0,
+        mcc: String(params.mcc ?? ""),
+        humanApprovalRef,
+        validationDigest,
+      });
+      return r;
+    }
+    case "transition-card-lifecycle": {
+      const event = ["activate", "block", "reissue", "close"].includes(String(params.event)) ? (params.event as "activate") : "activate";
+      const r = domain.transitionCardLifecycle({ cardholderId: String(params.cardholderId ?? ""), event, humanApprovalRef, validationDigest });
+      return r;
+    }
+    case "initiate-issuer-dispute": {
+      const r = domain.initiateIssuerDispute({ transactionId: String(params.transactionId ?? ""), reason: String(params.reason ?? ""), humanApprovalRef, validationDigest });
+      return r;
+    }
+    default:
+      return { ok: false, reason: `Unknown action: ${String(actionApiName)}` };
+  }
+}
+
+const ACTUATION_ACTIONS: ReadonlySet<string> = new Set([
+  "sponsor-bin-program", "issue-tokenized-card", "decide-authorization", "transition-card-lifecycle", "initiate-issuer-dispute",
+]);
+
+export function createDomainOsdkRuntime(options: DomainOsdkRuntimeOptions = {}) {
+  const durableStore = options.dbPath ? new SqliteCardIssuingStore(options.dbPath) : undefined;
+  const domainStore = durableStore ?? new SqliteCardIssuingStore(":memory:");
+  const ownedDomainStore = !durableStore;
+  void ownedDomainStore;
+  const domain = new CardIssuingDomain(domainStore);
   const stores = new Map<string, Map<string, Record<string, unknown>>>();
   for (const objectType of Object.keys(OBJECT_TYPE_PRIMARY_KEYS)) {
     stores.set(objectType, new Map());
   }
   const receipts: ActionReceipt[] = [];
+  let closed = false;
 
   const localClient: Client = createClient("http://127.0.0.1:0", $ontologyRid, async () => "local-inprocess");
 
@@ -102,9 +231,8 @@ export function createDomainOsdkRuntime() {
     params: Record<string, unknown>,
   ): OsdkActionResult {
     const binding = ACTION_BINDINGS[actionApiName];
-    if (!binding) {
-      return { ok: false, reason: `Unknown action: ${String(actionApiName)}` };
-    }
+    if (!binding) return { ok: false, reason: `Unknown action: ${String(actionApiName)}` };
+    if (closed) return { ok: false, reason: "Runtime is closed" };
     try {
       assertGreenCrossSafe(params);
     } catch (err) {
@@ -114,19 +242,32 @@ export function createDomainOsdkRuntime() {
     if (typeof pkVal !== "string" || !pkVal.trim()) {
       return { ok: false, reason: `Missing required primary key "${binding.primaryKey}"` };
     }
+    if (containsRawPan(asRawPanParams(params)) && actionApiName !== "issue-tokenized-card") {
+      return { ok: false, reason: "RAW_PAN_REJECTED" };
+    }
+    const jurisdictionInput = typeof params.jurisdictionIso3 === "string" ? params.jurisdictionIso3 : typeof params.jurisdiction === "string" ? params.jurisdiction : undefined;
+    if (jurisdictionInput !== undefined && !Object.hasOwn(JURISDICTION_CATALOG, jurisdictionInput)) {
+      return { ok: false, reason: "UNKNOWN_JURISDICTION" };
+    }
     const expectedDigest = computeValidationDigest(params);
-    if (typeof params.validationDigest === "string" && params.validationDigest.length > 0 && params.validationDigest !== expectedDigest) {
+    const suppliedDigest = typeof params.validationDigest === "string" && params.validationDigest.length > 0 ? params.validationDigest : undefined;
+    if (mode === "VALIDATE_AND_EXECUTE" && suppliedDigest !== undefined && suppliedDigest !== expectedDigest) {
       return { ok: false, reason: "Validation digest mismatch between VALIDATE_ONLY and execute payload" };
     }
-
+    const isActuation = ACTUATION_ACTIONS.has(actionApiName);
+    const humanApprovalRef = typeof params.humanApprovalRef === "string" && params.humanApprovalRef.trim().length > 0 ? params.humanApprovalRef : undefined;
+    const actuationDigest = isActuation
+      ? computeActuationDigestForAction(actionApiName, params)
+      : suppliedDigest;
+    const guardDigest = isActuation ? actuationDigest : suppliedDigest;
     const store = stores.get(binding.objectType);
-    if (!store) {
-      return { ok: false, reason: `Unregistered objectType store: ${binding.objectType}` };
-    }
-    if (store.has(pkVal)) {
+    if (!store) return { ok: false, reason: `Unregistered objectType store: ${binding.objectType}` };
+    const duplicate = durableStore
+      ? durableStore.getRecord<Record<string, unknown>>(binding.objectType, pkVal) !== undefined
+      : store.has(pkVal);
+    if (mode === "VALIDATE_AND_EXECUTE" && duplicate) {
       return { ok: false, reason: `Duplicate ${binding.objectType} primary key: ${pkVal}` };
     }
-
     const receipt: ActionReceipt = {
       actionApiName,
       objectType: binding.objectType,
@@ -136,13 +277,28 @@ export function createDomainOsdkRuntime() {
       egressPermitted: false,
       recordedAt: new Date().toISOString(),
     };
-
     if (mode === "VALIDATE_ONLY") {
+      if (isActuation && (humanApprovalRef === undefined || guardDigest === undefined || guardDigest !== actuationDigest)) {
+        return { ok: false, escalated: true, reason: "PHASE_APPROVAL_REQUIRED", receipt };
+      }
       return { ok: true, receipt };
     }
-
+    if (isActuation && (humanApprovalRef === undefined || guardDigest === undefined || guardDigest !== actuationDigest)) {
+      return { ok: false, escalated: true, reason: "PHASE_APPROVAL_REQUIRED", receipt };
+    }
+    const guard = invokeDomainGuard(domain, actionApiName, params, humanApprovalRef, guardDigest);
+    if (!guard.ok) {
+      const escalated = guard.escalated === true || guard.reason === "PHASE_APPROVAL_REQUIRED";
+      return escalated
+        ? { ok: false, escalated: true, reason: guard.reason ?? "PHASE_APPROVAL_REQUIRED", receipt }
+        : { ok: false, reason: guard.reason ?? "Domain guard rejected the action", receipt };
+    }
+    const { syntheticPan: _discardedPan, ...persistedParams } = params;
+    void _discardedPan;
+    const domainRecord = domainStore.getRecord<Record<string, unknown>>(binding.objectType, pkVal);
     const record: Record<string, unknown> = {
-      ...params,
+      ...(domainRecord ?? {}),
+      ...persistedParams,
       __apiName: binding.objectType,
       __primaryKey: pkVal,
       egressPermitted: false,
@@ -151,13 +307,47 @@ export function createDomainOsdkRuntime() {
       governanceStatus: "recorded",
       updatedAt: receipt.recordedAt,
     };
+    if (durableStore) {
+      durableStore.putRecord(binding.objectType, pkVal, record);
+      durableStore.appendAudit({ action: actionApiName, subject: pkVal, payloadDigest: expectedDigest });
+    }
     store.set(pkVal, record);
     receipts.push(receipt);
     return { ok: true, receipt, record };
   }
 
+  function computeActuationDigestForAction(actionApiName: ActionApiName, params: Record<string, unknown>): string {
+    switch (actionApiName) {
+      case "sponsor-bin-program":
+        return actuationValidationDigest("bin-sponsor", String(params.bin ?? ""));
+      case "issue-tokenized-card": {
+        const pan = typeof params.syntheticPan === "string" ? params.syntheticPan : "";
+        let cardRef = "";
+        try { cardRef = tokenizeSyntheticPan(pan).cardRef; } catch { cardRef = ""; }
+        return actuationValidationDigest("card-issue", String(params.cardholderId ?? ""), cardRef);
+      }
+      case "decide-authorization":
+        return actuationValidationDigest("authorization-decide", String(params.transactionId ?? ""));
+      case "transition-card-lifecycle":
+        return actuationValidationDigest("card-lifecycle", String(params.cardholderId ?? ""), String(params.event ?? ""));
+      case "initiate-issuer-dispute":
+        return actuationValidationDigest("dispute-initiate", String(params.transactionId ?? ""));
+      default:
+        return "";
+    }
+  }
+
   function listObjects(objectType: string): Array<Record<string, unknown>> {
+    if (durableStore) {
+      return durableStore.listRecords<Record<string, unknown>>(objectType);
+    }
     return Array.from(stores.get(objectType)?.values() ?? []);
+  }
+
+  function close(): void {
+    if (closed) return;
+    closed = true;
+    domainStore.close();
   }
 
   return {
@@ -168,9 +358,16 @@ export function createDomainOsdkRuntime() {
     ontologyApiName: ONTOLOGY_API_NAME,
     reservedYataversePort: RESERVED_YATAVERSE_PORT,
     client: localClient,
+    durableStore: durableStore ?? domainStore,
+    domain,
     executeAction,
     listObjects,
+    close,
     getReceipts: () => [...receipts],
+    getAvailableLimit: (cardholderId: string) => domain.getAvailableLimit(cardholderId),
+    listCardLifecycle: (cardholderId: string) => domain.listCardLifecycle(cardholderId),
+    getJurisdictionCoverage: (iso3s: readonly string[]) => domain.getJurisdictionCoverage(iso3s),
+    verifyAuditChain: () => domain.verifyAuditChain(),
   };
 }
 

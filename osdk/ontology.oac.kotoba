@@ -1,96 +1,154 @@
 ; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-card-issuing
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+; Verification state is hypothesis: this domain OSDK replaces the generic taxonomy stub
+; and makes no deterministic codebook claim (see ontology-classification.json).
 
 (ontology cloud.itonami.cardissuing.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:verification-state :confirmed)
-  (:as-of "2026-12-17")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-21")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-card-issuing")
   (:iri-base "https://itonami.cloud/ns/card-issuing#")
   (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :card-issuing/CardIssuingSchemeEntry
+  (class :card-issuing/CardholderAccount
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
-    (:verification-state :confirmed)
-    (:primary-key :card-issuing/schemeEntryId)
-    (:required [:card-issuing/schemeEntryId :card-issuing/schemeCode :card-issuing/canonicalParentScheme :card-issuing/codebookDigest :card-issuing/revisionLabel])
-    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
-    (:meaning "Canonical scheme entry implementing oac.ContentAddressedArtifact (CARD-ISSUING)"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/cardholderId)
+    (:required [:card-issuing/cardholderId :card-issuing/jurisdictionIso3 :card-issuing/bin :card-issuing/fundingAccountRef])
+    (:invariant "Stores a tokenized cardRef only; a raw PAN is never persisted (ADR-0093).")
+    (:meaning "Cardholder intake record for BIN sponsorship and tokenized card issuance"))
 
-  (class :card-issuing/CardIssuingConceptNode
+  (class :card-issuing/BinProgram
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
-    (:verification-state :confirmed)
-    (:primary-key :card-issuing/conceptNodeId)
-    (:required [:card-issuing/conceptNodeId :card-issuing/classificationCode :card-issuing/canonicalLabel :card-issuing/hierarchyDepth :card-issuing/parentConceptCode :card-issuing/schemeEntryId])
-    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
-    (:meaning "Individual node in CARD-ISSUING hierarchy"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/bin)
+    (:required [:card-issuing/bin :card-issuing/jurisdictionIso3 :card-issuing/specBasisRef])
+    (:invariant "Sponsorship is an actuation op and never auto-commits; unknown ISO3 fails closed.")
+    (:meaning "BIN/range sponsorship program record"))
 
-  (class :card-issuing/CardIssuingCrosswalkEdge
+  (class :card-issuing/IssuedCard
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
-    (:verification-state :confirmed)
-    (:primary-key :card-issuing/crosswalkEdgeId)
-    (:required [:card-issuing/crosswalkEdgeId :card-issuing/targetSchemeCode :card-issuing/targetConceptCode :card-issuing/mappingRelation :card-issuing/conceptNodeId])
-    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
-    (:meaning "Cross-scheme semantic mapping edge for CARD-ISSUING"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/cardRef)
+    (:required [:card-issuing/cardRef :card-issuing/cardholderId :card-issuing/maskedReference])
+    (:invariant "Holds only the tokenized cardRef (tok_ sha256 prefix); raw PAN digits are never stored.")
+    (:meaning "Tokenized issued-card record"))
 
-  (class :card-issuing/CardIssuingReceipt
+  (class :card-issuing/IssuerAuthorization
     (:extends [:kotoba/Resource])
-    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
-    (:verification-state :confirmed)
-    (:primary-key :card-issuing/receiptId)
-    (:required [:card-issuing/receiptId :card-issuing/rootCid :card-issuing/storageBackend :card-issuing/verifiedAt :card-issuing/schemeEntryId])
-    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
-    (:meaning "Content-addressed Backblaze B2 persistence receipt for CARD-ISSUING"))
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/transactionId)
+    (:required [:card-issuing/transactionId :card-issuing/cardholderId :card-issuing/decision :card-issuing/amountMinor :card-issuing/mcc])
+    (:invariant "Deciding is an actuation op; a transaction cannot be decided twice.")
+    (:meaning "Issuer authorization decision record (approve/decline)"))
 
-  (relation :card-issuing/schemeToConceptNodes
-    (:from :card-issuing/CardIssuingSchemeEntry)
-    (:to :card-issuing/CardIssuingConceptNode)
-    (:foreign-key :card-issuing/schemeEntryId))
+  (class :card-issuing/DisputeInitiation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/transactionId)
+    (:required [:card-issuing/transactionId :card-issuing/reason])
+    (:invariant "Initiating is an actuation op against an approved authorization only.")
+    (:meaning "Issuer dispute initiation record"))
 
-  (relation :card-issuing/conceptToCrosswalkEdges
-    (:from :card-issuing/CardIssuingConceptNode)
-    (:to :card-issuing/CardIssuingCrosswalkEdge)
-    (:foreign-key :card-issuing/conceptNodeId))
+  (class :card-issuing/CardLifecycleEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/lifecycleEventId)
+    (:required [:card-issuing/lifecycleEventId :card-issuing/cardholderId :card-issuing/event])
+    (:invariant "Lifecycle transitions follow the governor legal-predecessor table.")
+    (:meaning "Card lifecycle transition history"))
 
-  (relation :card-issuing/schemeToReceipts
-    (:from :card-issuing/CardIssuingSchemeEntry)
-    (:to :card-issuing/CardIssuingReceipt)
-    (:foreign-key :card-issuing/schemeEntryId))
+  (class :card-issuing/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :card-issuing/ledgerEntryId)
+    (:required [:card-issuing/ledgerEntryId :card-issuing/action :card-issuing/subject :card-issuing/payloadDigest :card-issuing/prevHash :card-issuing/entryHash])
+    (:invariant "SHA-256 hash-chained audit ledger; tampering breaks the chain.")
+    (:meaning "Hash-chained audit ledger entry over the durable SQLite audit_ledger"))
+
+  (relation :card-issuing/cardholderToIssuedCards
+    (:from :card-issuing/CardholderAccount)
+    (:to :card-issuing/IssuedCard)
+    (:foreign-key :card-issuing/cardholderId))
+
+  (relation :card-issuing/cardholderToAuthorizations
+    (:from :card-issuing/CardholderAccount)
+    (:to :card-issuing/IssuerAuthorization)
+    (:foreign-key :card-issuing/cardholderId))
+
+  (relation :card-issuing/cardholderToLifecycleEvents
+    (:from :card-issuing/CardholderAccount)
+    (:to :card-issuing/CardLifecycleEvent)
+    (:foreign-key :card-issuing/cardholderId))
 
   (cross-relation :card-issuing/cardIssuingToRepositoryAnchor
-    (:from :card-issuing/CardIssuingSchemeEntry)
+    (:from :card-issuing/CardholderAccount)
     (:target-ontology "west-manifest.governance-core")
     (:to :gov/RepositoryAnchor)
     (:foreign-key :card-issuing/repositoryAnchorId))
 
   (cross-relation :card-issuing/cardIssuingToCanonicalParent
-    (:from :card-issuing/CardIssuingSchemeEntry)
+    (:from :card-issuing/CardholderAccount)
     (:target-ontology "itonami.oac.keisan.shushu")
-    (:to :oac/BunruiTaikeiScheme)
+    (:to :oac/SekaiShushuDomain)
     (:foreign-key :card-issuing/canonicalTargetId))
 
-  (action :card-issuing/confirm-taxonomy-scheme
-    (:target :card-issuing/CardIssuingSchemeEntry)
+  (action :card-issuing/intake-cardholder
+    (:target :card-issuing/CardholderAccount)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Confirm CARD-ISSUING scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
+    (:meaning "Intake a cardholder account; intake never sets a card reference."))
 
-  (action :card-issuing/register-concept-node
-    (:target :card-issuing/CardIssuingConceptNode)
+  (action :card-issuing/assess-bin-jurisdiction
+    (:target :card-issuing/BinProgram)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deterministically register a CARD-ISSUING concept node from the official codebook."))
+    (:meaning "Assess a BIN jurisdiction against the G2 catalog; unknown ISO3 fails closed."))
 
-  (action :card-issuing/record-crosswalk-edge
-    (:target :card-issuing/CardIssuingCrosswalkEdge)
+  (action :card-issuing/screen-kyc-sanctions
+    (:target :card-issuing/IssuerAuthorization)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a verified crosswalk edge from CARD-ISSUING."))
+    (:meaning "Record a sanctions/KYC screening verdict."))
 
+  (action :card-issuing/sponsor-bin-program
+    (:target :card-issuing/BinProgram)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: sponsor a BIN program; requires human approval."))
+
+  (action :card-issuing/issue-tokenized-card
+    (:target :card-issuing/IssuedCard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: issue a tokenized card; synthetic PAN is discarded."))
+
+  (action :card-issuing/decide-authorization
+    (:target :card-issuing/IssuerAuthorization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: record an issuer authorization decision."))
+
+  (action :card-issuing/transition-card-lifecycle
+    (:target :card-issuing/CardLifecycleEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: apply a card lifecycle transition."))
+
+  (action :card-issuing/initiate-issuer-dispute
+    (:target :card-issuing/DisputeInitiation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "ACTUATION: initiate an issuer dispute."))
 )
